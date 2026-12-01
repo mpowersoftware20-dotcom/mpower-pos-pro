@@ -187,10 +187,22 @@ async function backupXlsx(D,fname){const own=!D;D=D||S;const bm=new Map();for(co
 async function bkLoad(id){await ensure();const r=await fetch(C.url+'/storage/v1/object/authenticated/backups/'+id+'/latest.json.gz',{headers:{apikey:C.key,Authorization:'Bearer '+SS.at}});
  if(r.status===404||r.status===400)throw new Error('العميل لسه ما رفعش أي نسخة');if(!r.ok)throw new Error('HTTP '+r.status);const buf=await r.arrayBuffer();
  const txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return {o:JSON.parse(txt),buf};}
+function pass(id){const a=A(id),sug=String(Math.floor(100000+Math.random()*900000));
+ const d=modal(`<h3 style="margin:0 0 6px">🔑 باسورد جديد</h3><p class="muted" style="margin:0 0 6px">${esc(a.shop||'')} — <span dir="ltr">${esc(a.email)}</span></p>
+ <label>الباسورد الجديد (6 حروف أو أرقام على الأقل)</label><input class="inp" id="pw" dir="ltr" autocomplete="off" value="${sug}">
+ <button class="btn b-navy" style="width:100%;margin-top:12px;padding:12px" id="pwy">💾 حفظ الباسورد</button>
+ <p class="muted" style="font-size:12px;line-height:1.7">الباسورد القديم هيبطل على طول. العميل يدخل بالإيميل بتاعه والباسورد الجديد.</p>`);
+ d.querySelector('#pwy').onclick=async()=>{const v=d.querySelector('#pw').value.trim();if(v.length<6)return toast('6 حروف أو أرقام على الأقل');const b=d.querySelector('#pwy');b.disabled=true;
+  try{await rpc('mp_admin_pass',{p_user:id,p_pass:v});d.remove();
+   const msg='أهلاً 👋\nده الباسورد الجديد لحسابك على M Power POS:\n📧 الإيميل: '+a.email+'\n🔑 الباسورد: '+v+'\nادخل بيهم من شاشة الدخول.';
+   const m=modal(`<div style="text-align:center;font-size:40px">✅</div><h3 style="text-align:center;margin:4px 0 10px">الباسورد اتغيّر</h3><div class="kv"><span>الإيميل</span><b dir="ltr">${esc(a.email)}</b></div><div class="kv"><span>الباسورد</span><b dir="ltr">${esc(v)}</b></div>
+   <div class="acts" style="margin-top:12px">${waC(a)?`<a class="btn b-w" style="flex:1;text-decoration:none;text-align:center;padding:11px" target="_blank" href="${waC(a)}?text=${encodeURIComponent(msg)}">💬 ابعته واتساب</a>`:''}<button class="btn b-d" style="flex:1;padding:11px" id="pwc">📋 نسخ</button></div>`);
+   m.querySelector('#pwc').onclick=()=>navigator.clipboard.writeText(msg).then(()=>toast('✅ اتنسخ'));}
+  catch(e){b.disabled=false;toast('⚠️ '+(/short_password/.test(e.message)?'الباسورد قصير':/function|schema/.test(e.message)?'شغّل كود السيرفر v2 الأول':e.message));}};}
 function cust(id){const a=A(id),dl=Math.ceil((new Date(a.trial_ends)-Date.now())/864e5),L2=Array.isArray(a.devices)?a.devices:[];
  const d=modal(`<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${esc(a.shop||'—')}</h3>${pill(a)}</div>
  <div class="kv"><span>الإيميل (اسم الدخول)</span><b dir="ltr">${esc(a.email)}</b></div>
- <div class="kv"><span>الباسورد</span><b class="muted" style="font-weight:400;font-size:12px">متشفّر — محدش يقدر يشوفه</b></div>
+ <div class="kv"><span>الباسورد</span><span><small class="muted">متشفّر — محدش يقدر يشوفه</small> <button class="btn b-ghost" style="padding:5px 10px" id="cdPw">🔑 باسورد جديد</button></span></div>
  <div class="kv"><span>الموبايل</span><b>${esc(a.phone||'—')}</b></div><div class="kv"><span>سجّل</span><b>${ago(a.created_at)}</b></div>
  <div class="kv"><span>النسخة</span><b>${a.plan==='gold'?'⭐ جولد — '+pkg(a)+(a.paid?' · دفع '+f(a.paid)+' ج':''):(dl>0?'🎁 تجربة — باقي '+dl+' يوم':'⛔ التجربة خلصت')}</b></div>
  <div class="kv"><span>الأجهزة</span><b>${L2.length?L2.map(x=>(x.ed==='pc'?'💻 ':'📱 ')+esc(x.name||'جهاز')).join('، '):'—'}</b></div>
@@ -201,7 +213,7 @@ function cust(id){const a=A(id),dl=Math.ceil((new Date(a.trial_ends)-Date.now())
  <div class="acts" style="margin-top:10px">${a.plan!=='gold'?`<button class="btn b-g" id="cdG">⭐ تفعيل جولد</button><button class="btn b-p" id="cdD">⏳ الأيام</button>`:(EDM(a)[0]&&EDM(a)[1]?'':`<button class="btn b-g" id="cdU">⬆️ ضيف ${EDM(a)[1]?'📱 الموبايل':'💻 الكمبيوتر'} (+500)</button>`)}
   <button class="btn b-or" id="cdP">📦 إضافة ملف باك اب</button>${L2.length?'<button class="btn b-d" id="cdX">📱 فك الأجهزة</button>':''}<button class="btn b-ghost" id="cdN">📝 ملاحظة</button></div>`);
  const on=(k,fn)=>{const e=d.querySelector(k);if(e)e.onclick=fn;};
- on('#cdG',()=>{d.remove();gold(id);});on('#cdD',()=>{d.remove();days(id);});on('#cdP',()=>{d.remove();push(id);});on('#cdN',()=>{d.remove();note(id);});
+ on('#cdG',()=>{d.remove();gold(id);});on('#cdPw',()=>{d.remove();pass(id);});on('#cdD',()=>{d.remove();days(id);});on('#cdP',()=>{d.remove();push(id);});on('#cdN',()=>{d.remove();note(id);});
  on('#cdX',()=>{d.remove();act(id,'unbind','فك كل الأجهزة؟ العميل هيدخل تاني بالإيميل والباسورد من أي جهاز');});
  on('#cdU',async()=>{const [m,p]=EDM(a);if(!confirm('تضيف '+(p?'نسخة الموبايل':'نسخة الكمبيوتر')+' للعميل وتسجّل 500 ج زيادة؟'))return;try{await rpc('mp_admin_set',{p_user:id,p_action:'gold',p_paid:N(a.paid)+500,p_method:a.pay_method||''});await rpc('mp_admin_eds',{p_user:id,p_mobile:Math.max(m,1),p_pc:Math.max(p,1)});d.remove();toast('✅ اتضافت النسخة التانية');load();}catch(e){toast('⚠️ '+e.message);}});
  on('#edS',async()=>{try{await rpc('mp_admin_eds',{p_user:id,p_mobile:Math.max(0,N(d.querySelector('#edM').value)),p_pc:Math.max(0,N(d.querySelector('#edP').value))});d.remove();toast('✅ اتحفظ عدد الأجهزة');load();}catch(e){toast('⚠️ '+e.message);}});
