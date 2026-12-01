@@ -59,34 +59,165 @@ function loginView(msg=''){$('#who').textContent='';$('#app').innerHTML=`<form c
   catch(x){$('#lerr').textContent=/already/i.test(x.message)?'الحساب موجود — دوس «دخول»':/confirm/i.test(x.message)?'افتح الإيميل وأكّد الحساب الأول':x.message;}};
  $('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';try{const j=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('#le').value.trim().toLowerCase(),password:$('#lp').value},auth:false});setS(j);await load();}
   catch(x){$('#lerr').textContent=/Invalid login/i.test(x.message)?'الإيميل أو كلمة السر غلط':/not_admin/.test(x.message)?'الإيميل ده مش إيميل الإدارة':x.message;}};}
-async function load(){try{L=await rpc('mp_admin_list');}catch(e){if(/not_admin/.test(e.message)){ls('mpa_s',null);SS=null;return loginView('الإيميل ده مش إيميل الإدارة');}if(e.status===401){ls('mpa_s',null);SS=null;return loginView('ادخل تاني');}return toast('⚠️ '+e.message);}
+async function load(){try{try{L=await rpc('mp_admin_list2');}catch(e2){if(/mp_admin_list2|function|schema cache/i.test(e2.message)){L=await rpc('mp_admin_list');toast('⚠️ شغّل كود التحديث v2 على السيرفر عشان المميزات الجديدة');}else throw e2;}}catch(e){if(/not_admin/.test(e.message)){ls('mpa_s',null);SS=null;return loginView('الإيميل ده مش إيميل الإدارة');}if(e.status===401){ls('mpa_s',null);SS=null;return loginView('ادخل تاني');}return toast('⚠️ '+e.message);}
   $('#who').textContent=SS.email||'';draw();}
 function st(a){if(a.plan==='gold')return'gold';if(a.plan==='off')return'off';return new Date(a.trial_ends)>Date.now()?'trial':'exp';}
 function left(a){const d=Math.ceil((new Date(a.trial_ends)-Date.now())/864e5);return d<=0?'0':d===1?'يوم':d===2?'يومين':d+' أيام';}
-function pill(a){const s=st(a);return s==='gold'?'<span class="pill p-g">⭐ جولد</span>':s==='off'?'<span class="pill p-o">⏸️ موقوف</span>':s==='trial'?`<span class="pill p-t">🎁 باقي ${left(a)}</span>`:'<span class="pill p-r">⛔ خلصت</span>';}
+function pill(a){const s=st(a);return s==='gold'?'<span class="pill p-g">⭐ جولد'+(N(a.max_dev||a.max_devices)>1?' · 💻+📱':'')+'</span>':s==='off'?'<span class="pill p-o">⏸️ موقوف</span>':s==='trial'?`<span class="pill p-t">🎁 باقي ${left(a)}</span>`:'<span class="pill p-r">⛔ خلصت</span>';}
 function ago(t){if(!t)return'—';const m=(Date.now()-new Date(t))/6e4;if(m<60)return'من '+Math.max(1,Math.round(m))+' دقيقة';const h=m/60;if(h<24)return'من '+Math.round(h)+' ساعة';const d=Math.round(h/24);return d===1?'امبارح':'من '+d+' يوم';}
 function waC(a){const p=String(a.phone||'').replace(/\D/g,'').replace(/^0/,'20');return p?'https://wa.me/'+p:'';}
-function acts(a){const s=st(a),id=a.user_id;let h='';
- if(s!=='gold')h+=`<button class="btn b-g" onclick="gold('${id}')">⭐ تفعيل جولد</button>`;
- if(s==='trial'||s==='exp')h+=`<button class="btn b-p" onclick="extend('${id}')">+ مد التجربة</button>`;
- if(a.device_id)h+=`<button class="btn b-d" onclick="act('${id}','unbind','فك الجهاز؟ العميل هيقدر يدخل من جهاز تاني')">📱 فك الجهاز</button>`;
- h+=s==='off'?`<button class="btn b-p" onclick="act('${id}','on','ترجّع تشغيل الحساب؟')">▶️ تشغيل</button>`:`<button class="btn b-x" onclick="act('${id}','off','إيقاف الحساب؟ البرنامج هيقف عنده')">⏸️ إيقاف</button>`;
+function devN(a){return Array.isArray(a.devices)?a.devices.length:(a.device_id?1:0);}
+function acts(a){const s=st(a),id=a.user_id;let h=`<button class="btn b-navy" onclick="cust('${id}')">👁️ العميل</button>`;
+ if(s!=='gold')h+=`<button class="btn b-g" onclick="gold('${id}')">⭐ جولد</button><button class="btn b-p" onclick="days('${id}')">⏳ الأيام</button>`;
+ h+=s==='off'?`<button class="btn b-p" onclick="act('${id}','on','ترجّع تشغيل الحساب؟')">▶️ تشغيل</button>`:`<button class="btn b-x" onclick="act('${id}','off','إيقاف الحساب؟ البرنامج هيقف عنده')">⏸️ قفل</button>`;
  if(waC(a))h+=`<a class="btn b-w" style="text-decoration:none" target="_blank" href="${waC(a)}">💬</a>`;return h;}
+function pkg(a){return a.plan==='gold'?(N(a.max_dev||a.max_devices)>1?'💻+📱 كمبيوتر + موبايل':'نسخة واحدة'):'';}
 function draw(){const q=F.q.toLowerCase(),c={all:L.length,trial:0,gold:0,exp:0,off:0};let rev=0;for(const a of L){c[st(a)]++;rev+=N(a.paid);}
  const R=L.filter(a=>(F.t==='all'||st(a)===F.t)&&(!q||[a.email,a.shop,a.phone].join(' ').toLowerCase().includes(q)));
  $('#app').innerHTML=`<div class="stats">${[['#1f56b3','👥',c.all,'كل العملاء'],['#f28c28','🎁',c.trial,'في التجربة'],['#c99a2e','⭐',c.gold,'جولد'],['#d64545','⛔',c.exp,'تجربة خلصت'],['#1e9e57','💵',f(rev)+' ج','الإيرادات']].map(([k,i,v,l])=>`<div class="stat"><div class="b" style="background:${k}">${i}</div><div><div class="v">${v}</div><div class="l">${l}</div></div></div>`).join('')}</div>
  <div class="bar"><input class="inp" id="q" placeholder="🔍 ابحث بالإيميل أو اسم المحل أو الموبايل" value="${esc(F.q)}">${[['all','الكل'],['trial','🎁 تجريبي'],['gold','⭐ جولد'],['exp','⛔ خلصت'],['off','⏸️ موقوف']].map(([k,t])=>`<button class="chip ${F.t===k?'on':''}" onclick="F.t='${k}';draw()">${t}</button>`).join('')}<div class="grow"></div><button class="btn b-ghost" onclick="load()">🔄 تحديث</button><button class="btn b-ghost" onclick="ls('mpa_s',null);SS=null;loginView()">🚪 خروج</button></div>
  ${!R.length?'<div class="card muted" style="text-align:center;padding:30px">مفيش عملاء هنا لسه</div>':`
  <div class="card tbl" style="padding:0;overflow:auto"><table><thead><tr><th>المحل</th><th>الإيميل</th><th>الموبايل</th><th>النسخة</th><th>الجهاز</th><th>آخر باك اب</th><th>إجراءات</th></tr></thead><tbody>
- ${R.map(a=>`<tr><td><b>${esc(a.shop||'—')}</b><br><small class="muted">سجّل ${ago(a.created_at)}${a.plan==='gold'&&a.paid?' · دفع '+f(a.paid)+' ج':''}</small>${a.note?`<br><small class="muted">📝 ${esc(a.note)}</small>`:''}</td><td dir="ltr" style="text-align:right">${esc(a.email)}</td><td>${esc(a.phone||'—')}</td><td>${pill(a)}</td><td>${esc(a.device_name||'—')}<br><small class="muted">${a.device_seen?ago(a.device_seen):''}</small></td><td>${a.last_backup?'☁️ '+ago(a.last_backup):'—'}</td><td><div class="acts">${acts(a)}<button class="btn b-ghost" onclick="note('${a.user_id}')">📝</button></div></td></tr>`).join('')}</tbody></table></div>
+ ${R.map(a=>`<tr><td><b>${esc(a.shop||'—')}</b><br><small class="muted">سجّل ${ago(a.created_at)}${a.plan==='gold'&&a.paid?' · دفع '+f(a.paid)+' ج':''}</small>${a.note?`<br><small class="muted">📝 ${esc(a.note)}</small>`:''}</td><td dir="ltr" style="text-align:right">${esc(a.email)}</td><td>${esc(a.phone||'—')}</td><td>${pill(a)}</td><td>${Array.isArray(a.devices)&&a.devices.length?a.devices.map(d=>esc(d.name||'جهاز')+' <small class="muted">'+ago(d.seen)+'</small>').join('<br>'):esc(a.device_name||'—')}${a.push_at?`<br><small class="${a.push_done_at?'':'muted'}">${a.push_done_at?'✅ الداتا اتحطت':'📦 داتا مستنية'}</small>`:''}</td><td>${a.last_backup?'☁️ '+ago(a.last_backup):'—'}</td><td><div class="acts">${acts(a)}<button class="btn b-ghost" onclick="note('${a.user_id}')">📝</button></div></td></tr>`).join('')}</tbody></table></div>
  <div class="cards">${R.map(a=>`<div class="cust"><div class="r"><b>${esc(a.shop||'—')}</b>${pill(a)}</div><small class="muted" dir="ltr" style="display:block;text-align:right;margin-top:4px">${esc(a.email)} · ${esc(a.phone||'')}</small><small class="muted">${esc(a.device_name||'بدون جهاز')} · ☁️ ${a.last_backup?ago(a.last_backup):'لسه'}</small>${a.note?`<br><small class="muted">📝 ${esc(a.note)}</small>`:''}<div class="acts">${acts(a)}<button class="btn b-ghost" onclick="note('${a.user_id}')">📝</button></div></div>`).join('')}</div>`}`;
  const qi=$('#q');qi.oninput=()=>{F.q=qi.value;const p=qi.selectionStart;draw();const n=$('#q');n.focus();n.setSelectionRange(p,p);};}
 const A=id=>L.find(x=>x.user_id===id);
+const ERR=m=>/email_exists/.test(m)?'الإيميل ده عليه حساب قبل كده':/short_password/.test(m)?'الباسورد لازم 6 حروف أو أرقام على الأقل':/bad_email/.test(m)?'الإيميل مش مظبوط':m;
+function days(id){const a=A(id),dl=Math.ceil((new Date(a.trial_ends)-Date.now())/864e5);
+ const d=modal(`<h3 style="margin:0 0 4px">⏳ أيام التجربة — ${esc(a.shop||a.email)}</h3><div class="kv"><span>فاضل دلوقتي</span><b>${dl>0?dl+' يوم':'خلصت'}</b></div><div class="kv"><span>بتخلص</span><b>${new Date(a.trial_ends).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}</b></div>
+ <label>زوّد أو قلّل</label><div class="acts">${[-7,-3,-1,1,3,7,30].map(n=>`<button class="btn ${n<0?'b-x':'b-p'}" data-n="${n}">${n>0?'+':''}${n}</button>`).join('')}</div>
+ <label>أو خلّي الباقي بالظبط</label><div style="display:flex;gap:8px"><input class="inp" id="dsv" inputmode="numeric" value="${Math.max(dl,0)}"><button class="btn b-navy" id="dss">حفظ</button></div>
+ <button class="btn b-x" style="width:100%;margin-top:12px;padding:11px" id="dsx">⛔ اقفل التجربة دلوقتي</button>`);
+ const go=async(ac,n)=>{try{await rpc('mp_admin_set',{p_user:id,p_action:ac,p_days:n});d.remove();toast('✅ تمام');load();}catch(e){toast('⚠️ '+e.message);}};
+ d.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>go('adddays',N(b.dataset.n)));d.querySelector('#dss').onclick=()=>go('setdays',Math.max(0,N(d.querySelector('#dsv').value)));d.querySelector('#dsx').onclick=()=>go('setdays',0);}
+function devs(id){const a=A(id),L2=Array.isArray(a.devices)?a.devices:[];
+ const d=modal(`<h3 style="margin:0 0 8px">📱 أجهزة ${esc(a.shop||a.email)}</h3>${L2.length?L2.map(x=>`<div class="kv"><span>${esc(x.name||'جهاز')}<br><small class="muted">${ago(x.seen)}</small></span><button class="btn b-x" data-k="${esc(x.id)}">طرد</button></div>`).join(''):'<p class="muted">مفيش أجهزة داخلة دلوقتي</p>'}
+ <label>أقصى عدد أجهزة في نفس الوقت ${a.plan!=='gold'?'<small>(التجربة جهاز واحد بس — ده بيشتغل بعد الجولد)</small>':''}</label><div style="display:flex;gap:8px"><input class="inp" id="dvn" inputmode="numeric" value="${N(a.max_devices)||2}"><button class="btn b-navy" id="dvs">حفظ</button></div>
+ ${L2.length?'<button class="btn b-d" style="width:100%;margin-top:12px;padding:11px" id="dvu">فك كل الأجهزة</button>':''}`);
+ const go=async(ac,x)=>{try{await rpc('mp_admin_set',Object.assign({p_user:id,p_action:ac},x));d.remove();toast('✅ تمام');load();}catch(e){toast('⚠️ '+e.message);}};
+ d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go('kick',{p_note:b.dataset.k}));d.querySelector('#dvs').onclick=()=>go('devices',{p_days:Math.max(1,N(d.querySelector('#dvn').value))});const u=d.querySelector('#dvu');if(u)u.onclick=()=>go('unbind',{});}
+function push(id){const a=A(id);const d=modal(`<h3 style="margin:0 0 8px">📦 إضافة ملف باك اب للعميل</h3><p class="muted">${esc(a.shop||a.email)}</p>
+ <p style="line-height:1.8;font-size:13px">ارفع ملف <b>Excel (.xlsx)</b> — أصناف / عملاء / موردين — أو ملف <b>نسخة كاملة</b> من البرنامج (.json.gz أو .json).<br>أول ما العميل يفتح البرنامج والنت شغال، هيطلعله «داتا جديدة من M Power» ويحطها بدوسة.</p>
+ <input type="file" id="pf" accept=".xlsx,.json,.gz" class="inp"><label>ملاحظة تظهر للعميل (اختياري)</label><input class="inp" id="pn" placeholder="مثلاً: أصناف البرنامج القديم">
+ <button class="btn b-or" style="width:100%;margin-top:12px;padding:12px" id="pfy">⬆️ ارفع للعميل</button>${a.push_at?`<p class="muted" style="font-size:12px">آخر رفع: ${ago(a.push_at)} — ${a.push_done_at?'✅ اتحط عند العميل':'⏳ لسه'}</p>`:''}`);
+ d.querySelector('#pfy').onclick=async()=>{const fl=d.querySelector('#pf').files[0];if(!fl)return toast('اختار الملف');if(!/\.(xlsx|json|gz)$/i.test(fl.name))return toast('الملف لازم xlsx أو json أو gz');
+  const b=d.querySelector('#pfy');b.disabled=true;b.textContent='⏳ بيترفع...';
+  try{await ensure();const nm=fl.name.replace(/[^A-Za-z0-9._-]+/g,'_');const path=id+'/push/'+Date.now()+'-'+nm;
+   const r=await fetch(C.url+'/storage/v1/object/backups/'+path,{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+SS.at,'Content-Type':fl.type||'application/octet-stream','x-upsert':'true'},body:fl});
+   if(!r.ok)throw new Error('الرفع فشل (HTTP '+r.status+')');
+   await rpc('mp_admin_set',{p_user:id,p_action:'push',p_note:path,p_method:d.querySelector('#pn').value.trim()});d.remove();toast('✅ اترفع — هيظهر للعميل أول ما يفتح');load();}
+  catch(e){b.disabled=false;b.textContent='⬆️ ارفع';toast('⚠️ '+e.message);}};}
+// ---- تحويل داتا العميل لـ Excel (نفس شكل البرنامج) ----
+const S={set:{}},r2=v=>Math.round(N(v)*100)/100,today=()=>new Date().toISOString().slice(0,10),nowT=()=>new Date().toTimeString().slice(0,5),audit=()=>{},saveSet=async()=>{};
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
+const TYPE_AR={adj:'تسوية رصيد',open:'رصيد أول المدة',sale:'فاتورة بيع',return:'مرتجع',purchase:'مشتريات',pay:'دفعة'};
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;};
+function zipStore(files){ // files: [{name,data:string}]
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
+  for(const f of files){const nm=enc.encode(f.name),d=enc.encode(f.data),c=crc32(d);
+    const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0)]);
+    parts.push(lh,nm,d);cd.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);
+    off+=lh.length+nm.length+d.length;}
+  const cdLen=cd.reduce((s,x)=>s+x.length,0);
+  return new Blob([...parts,...cd,new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdLen),...u32(off),...u16(0)])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function xlsxFiles(sheets){ // {اسم الشيت: [[...],[...]]}
+  const x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+  const col=n=>{let s='';n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;};
+  const names=Object.keys(sheets),files=[];
+  names.forEach((nm,si)=>{const rows=sheets[nm];
+    const xmlRows=rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{if(v==null||v==='')return'';const ref=col(ci)+(ri+1),st=ri===0?' s="1"':'';
+      return typeof v==='number'&&isFinite(v)?`<c r="${ref}"${st}><v>${v}</v></c>`:`<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;}).join('')}</row>`).join('');
+    const w=(rows[0]||[]).map((_,ci)=>`<col min="${ci+1}" max="${ci+1}" width="${ci===2||(rows[0][ci]||'').includes('اسم')?34:15}" customWidth="1"/>`).join('');
+    files.push({name:`xl/worksheets/sheet${si+1}.xml`,data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${w?`<cols>${w}</cols>`:''}<sheetData>${xmlRows}</sheetData></worksheet>`});});
+  files.unshift(
+    {name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${names.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`},
+    {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n,i)=>`<sheet name="${x(n.slice(0,31))}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`},
+    {name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${names.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:'xl/styles.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F2A4D"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`});
+  return files;
+}
+async function zipDeflate(files){
+  if(typeof CompressionStream==='undefined')return zipStore(files);
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
+  for(const f of files){const nm=enc.encode(f.name),d=enc.encode(f.data),c=crc32(d);
+    const z=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+    const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(8),...u16(0),...u16(0x21),...u32(c),...u32(z.length),...u32(d.length),...u16(nm.length),...u16(0)]);
+    parts.push(lh,nm,z);cd.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(8),...u16(0),...u16(0x21),...u32(c),...u32(z.length),...u32(d.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);
+    off+=lh.length+nm.length+z.length;}
+  const cdLen=cd.reduce((s,x)=>s+x.length,0);
+  return new Blob([...parts,...cd,new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdLen),...u32(off),...u16(0)])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const XF_MARK='نسخة-العجواني-الكاملة';
+const XF={
+  items:[['المعرف','id'],['الكود','code'],['الباركود','barcode'],['باركودات المصنع','altBars','a'],['اسم الصنف','name'],['المجموعة','group'],['المكان','loc'],['الوحدة','unit'],['الوحدة الكبيرة','unitBig'],['عدد القطع في الكبيرة','perBig','n'],['سعر الشراء','buy','n'],['سعر القطاعي','retail','n'],['سعر الجملة','whole','n'],['الرصيد','qty','n'],['حد الطلب','min','n'],['البارت نمبر','partNo'],['بلد المنشأ','origin'],['نشط','active','b'],['تاريخ الإضافة','created'],['رقم قديم','a1','n']],
+  party:[['المعرف','id'],['الاسم','name'],['الموبايل','phone'],['موبايل 2','phone2'],['العنوان','addr'],['ملاحظات','note'],['تاريخ الإضافة','created'],['رقم قديم','a1','n']],
+  inv:[['معرف الفاتورة','id'],['رقم الفاتورة','no','n'],['النوع','kind','k'],['التاريخ','date'],['الوقت','time'],['معرف العميل','cid'],['اسم العميل','cname'],['موبايل العميل','cphone'],['نوع السعر','ptype'],['الإجمالي','total','n'],['الخصم','disc','n'],['الصافي','net','n'],['المدفوع','paid','n'],['المتبقي','rem','n'],['مرجع','refNo'],['اتعدلت','edited'],['وقت الإنشاء','created'],['رقم قديم','a1','n']],
+  invL:[['معرف الصنف','iid'],['كود الصنف','code'],['اسم الصنف في الفاتورة','name'],['الكمية','qty','n'],['السعر','price','n'],['سعر الشراء وقتها','buy','n'],['وحدة البيع','unit']],
+  pur:[['معرف الفاتورة','id'],['رقم الفاتورة','no','n'],['التاريخ','date'],['الوقت','time'],['معرف المورد','sid'],['اسم المورد','sname'],['رقم فاتورة المورد','supInv'],['الإجمالي','total','n'],['المدفوع','paid','n'],['المتبقي','rem','n'],['اتعدلت','edited'],['وقت الإنشاء','created'],['رقم قديم','a1','n']],
+  purL:[['معرف الصنف','iid'],['كود الصنف','code'],['باركود','bar'],['اسم الصنف في الفاتورة','name'],['الكمية','qty','n'],['سعر الشراء الصافي','buy','n'],['سعر القائمة','listBuy','n'],['خصم %','disc','n'],['سعر القطاعي','retail','n'],['سعر الجملة','whole','n'],['وحدة الشراء','unit']],
+  led:[['المعرف','id'],['الطرف','party','p'],['معرف الطرف','pid'],['التاريخ','date'],['النوع','type','t'],['المبلغ','amt','n'],['حركة الخزينة','cash','n'],['معرف الفاتورة','ref'],['رقم الفاتورة','refNo'],['البيان','note'],['وقت الإنشاء','created']],
+  exp:[['المعرف','id'],['النوع','type','e'],['المبلغ','amt','n'],['البند','cat'],['ملاحظة','note'],['التاريخ','date'],['وقت الإنشاء','created']]};
+const XK={k:{sale:'بيع',return:'مرتجع'},p:{c:'عميل',s:'مورد'},t:TYPE_AR,e:{in:'إيداع',out:'مصروف'}};
+function xfOut(spec,o){return spec.map(([,k,t])=>{const v=o[k];if(v==null||v==='')return'';if(t==='a')return(v||[]).join(' | ');if(t==='b')return v===false?'لا':'نعم';if(t==='n')return N(v);if(XK[t])return XK[t][v]||v;return String(v);});}
+function xfIn(spec,head,r,o={}){spec.forEach(([h,k,t])=>{const i=head.indexOf(h);if(i<0)return;let v=r[i];if(v==null||v==='')return;
+  if(t==='a')v=String(v).split('|').map(x=>x.trim()).filter(Boolean);else if(t==='b')v=!/^(لا|false|0|no)$/i.test(String(v).trim());else if(t==='n'){v=N(v);}
+  else if(XK[t]){v=String(v).trim();const f=Object.entries(XK[t]).find(([,a])=>a===v);v=f?f[0]:v;}else v=String(v);o[k]=v;});return o;}
+async function backupXlsx(D,fname){const own=!D;D=D||S;const bm=new Map();for(const e of D.ledger||[])bm.set(e.party+'|'+e.pid,(bm.get(e.party+'|'+e.pid)||0)+N(e.amt));const bl=(p,id)=>r2(bm.get(p+'|'+id)||0);const st=D.settings||S.set;
+  toast('⏳ بجهّز ملف الإكسل...');await new Promise(r=>setTimeout(r,50));
+  const H=s=>s.map(x=>x[0]);
+  const sh={'معلومات':[['البيان','القيمة'],['نوع الملف',XF_MARK],['تاريخ النسخة',D.at?String(D.at).slice(0,16).replace('T',' '):today()+' '+nowT()],['اسم المحل',st.shop||''],['آخر رقم بيع',st.nextInv],['آخر رقم مرتجع',st.nextRet],['آخر رقم مشتريات',st.nextPur],['آخر كود صنف',st.nextCode],
+      ['ملحوظة','الملف ده نسخة كاملة. ممكن تفتحه وتقراه، ولو هترجعه للبرنامج ما تغيرش أسماء الشيتات ولا العناوين ولا عمود المعرف.']],
+    'الأصناف':[H(XF.items),...(D.items||[]).map(i=>xfOut(XF.items,i))],
+    'العملاء':[[...H(XF.party),'الرصيد (للعرض)'],...(D.customers||[]).map(c=>[...xfOut(XF.party,c),bl('c',c.id)])],
+    'الموردين':[[...H(XF.party),'الرصيد (للعرض)'],...(D.suppliers||[]).map(c=>[...xfOut(XF.party,c),bl('s',c.id)])],
+    'فواتير البيع':[[...H(XF.inv),...H(XF.invL)]],'فواتير المشتريات':[[...H(XF.pur),...H(XF.purL)]],
+    'حركات الحسابات':[H(XF.led),...(D.ledger||[]).map(e=>xfOut(XF.led,e))],'الخزينة والمصروفات':[H(XF.exp),...(D.expenses||[]).map(e=>xfOut(XF.exp,e))]};
+  const byDate=(a,b)=>(a.created||'').localeCompare(b.created||'');
+  [...(D.invoices||[])].sort(byDate).forEach(v=>{const h=xfOut(XF.inv,v);(v.lines.length?v.lines:[{}]).forEach(l=>sh['فواتير البيع'].push([...h,...xfOut(XF.invL,l)]));});
+  [...(D.purchases||[])].sort(byDate).forEach(v=>{const h=xfOut(XF.pur,v);(v.lines.length?v.lines:[{}]).forEach(l=>sh['فواتير المشتريات'].push([...h,...xfOut(XF.purL,l)]));});
+  const blob=await zipDeflate(xlsxFiles(sh));if(own){S.set.lastBackup=today()+' '+nowT();await saveSet();}audit('other','البيانات',own?'تنزيل نسخة Excel كاملة':'تحويل نسخة احتياطية لـ Excel',fname||'');
+  download(blob,fname?fname.replace(/\.json$/i,'')+'.xlsx':'MPower-نسخة-كاملة-'+today()+'.xlsx');toast('✅ اتنزل ملف الإكسل ('+(blob.size/1048576).toFixed(1)+' ميجا)');}
+
+async function bkLoad(id){await ensure();const r=await fetch(C.url+'/storage/v1/object/authenticated/backups/'+id+'/latest.json.gz',{headers:{apikey:C.key,Authorization:'Bearer '+SS.at}});
+ if(r.status===404||r.status===400)throw new Error('العميل لسه ما رفعش أي نسخة');if(!r.ok)throw new Error('HTTP '+r.status);const buf=await r.arrayBuffer();
+ const txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return {o:JSON.parse(txt),buf};}
+function cust(id){const a=A(id),dl=Math.ceil((new Date(a.trial_ends)-Date.now())/864e5),L2=Array.isArray(a.devices)?a.devices:[];
+ const d=modal(`<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${esc(a.shop||'—')}</h3>${pill(a)}</div>
+ <div class="kv"><span>الإيميل (اسم الدخول)</span><b dir="ltr">${esc(a.email)}</b></div>
+ <div class="kv"><span>الباسورد</span><b class="muted" style="font-weight:400;font-size:12px">متشفّر — محدش يقدر يشوفه</b></div>
+ <div class="kv"><span>الموبايل</span><b>${esc(a.phone||'—')}</b></div><div class="kv"><span>سجّل</span><b>${ago(a.created_at)}</b></div>
+ <div class="kv"><span>النسخة</span><b>${a.plan==='gold'?'⭐ جولد — '+pkg(a)+(a.paid?' · دفع '+f(a.paid)+' ج':''):(dl>0?'🎁 تجربة — باقي '+dl+' يوم':'⛔ التجربة خلصت')}</b></div>
+ <div class="kv"><span>الأجهزة</span><b>${L2.length?L2.map(x=>esc(x.name||'جهاز')).join('، '):'—'}</b></div>
+ <div class="kv"><span>آخر نسخة داتا على السيرفر</span><b>${a.last_backup?ago(a.last_backup)+(a.backup_size?' · '+(a.backup_size/1048576).toFixed(1)+' ميجا':''):'لسه'}</b></div>
+ <div id="cdData" style="margin-top:10px"><button class="btn b-navy" style="width:100%;padding:12px" id="cdLoad">📊 اعرض داتا العميل</button></div>
+ <div class="acts" style="margin-top:10px">${a.plan!=='gold'?`<button class="btn b-g" id="cdG">⭐ تفعيل جولد</button><button class="btn b-p" id="cdD">⏳ الأيام</button>`:(N(a.max_dev||a.max_devices)>1?'':`<button class="btn b-g" id="cdU">⬆️ ترقية كمبيوتر + موبايل (+500)</button>`)}
+  <button class="btn b-or" id="cdP">📦 إضافة ملف باك اب</button>${L2.length?'<button class="btn b-d" id="cdX">📱 فك الأجهزة</button>':''}<button class="btn b-ghost" id="cdN">📝 ملاحظة</button></div>`);
+ const on=(k,fn)=>{const e=d.querySelector(k);if(e)e.onclick=fn;};
+ on('#cdG',()=>{d.remove();gold(id);});on('#cdD',()=>{d.remove();days(id);});on('#cdP',()=>{d.remove();push(id);});on('#cdN',()=>{d.remove();note(id);});
+ on('#cdX',()=>{d.remove();act(id,'unbind','فك كل الأجهزة؟ العميل هيدخل تاني بالإيميل والباسورد من أي جهاز');});
+ on('#cdU',async()=>{if(!confirm('ترقية الحساب لكمبيوتر + موبايل (جهازين) وتسجيل 500 ج زيادة؟'))return;try{await rpc('mp_admin_set',{p_user:id,p_action:'gold',p_paid:N(a.paid)+500,p_method:a.pay_method||''});await rpc('mp_admin_set',{p_user:id,p_action:'devices',p_days:2});d.remove();toast('✅ اترقّى لكمبيوتر + موبايل');load();}catch(e){toast('⚠️ '+e.message);}});
+ on('#cdLoad',async()=>{const box=d.querySelector('#cdData');box.innerHTML='<p class="muted" style="text-align:center">⏳ بحمّل الداتا...</p>';
+  try{const {o,buf}=await bkLoad(id);const n=k=>f((o[k]||[]).length),sales=(o.invoices||[]).filter(i=>i.kind==='sale').reduce((x,i)=>x+N(i.net),0);
+   box.innerHTML=`<div style="background:#f5f8fc;border-radius:12px;padding:10px">
+    <div class="kv"><span>تاريخ النسخة</span><b>${esc(String(o.at||'').slice(0,16).replace('T',' '))}</b></div>
+    <div class="kv"><span>📦 الأصناف</span><b>${n('items')}</b></div><div class="kv"><span>👥 العملاء</span><b>${n('customers')}</b></div><div class="kv"><span>🏭 الموردين</span><b>${n('suppliers')}</b></div>
+    <div class="kv"><span>🧾 فواتير البيع والمرتجع</span><b>${n('invoices')}</b></div><div class="kv"><span>🚚 فواتير المشتريات</span><b>${n('purchases')}</b></div><div class="kv"><span>💰 إجمالي المبيعات</span><b>${f(Math.round(sales))} ج</b></div>
+    <div class="acts" style="margin-top:10px"><button class="btn b-w" id="cdX1">⬇️ نسخة Excel</button><button class="btn b-navy" id="cdX2">⬇️ ملف الداتا (.json.gz)</button></div>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">العميل مش بيظهرله أي حاجة لما تنزّل نسخة.</p></div>`;
+   const nm=(a.shop||a.email).replace(/[\\/:*?"<>|]+/g,'_')+'-'+today();
+   box.querySelector('#cdX1').onclick=()=>backupXlsx(o,nm+'.json');box.querySelector('#cdX2').onclick=()=>download(new Blob([buf],{type:'application/gzip'}),nm+'.json.gz');}
+  catch(e){box.innerHTML=`<p class="err" style="text-align:center">⚠️ ${esc(e.message)}</p>`;}});}
 function modal(h){const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="md">${h}</div>`;d.onclick=e=>{if(e.target===d)d.remove();};document.body.appendChild(d);return d;}
 function gold(id){const a=A(id);const d=modal(`<div style="text-align:center;font-size:40px">⭐</div><h3 style="text-align:center;margin:4px 0 10px">تفعيل إمباور جولد</h3><div class="kv"><span>المحل</span><b>${esc(a.shop)}</b></div><div class="kv"><span>الإيميل</span><b dir="ltr">${esc(a.email)}</b></div>
+ <label>النسخة</label><select class="inp" id="gk" onchange="this.closest('.md').querySelector('#gp').value=this.value==='2'?2000:1500"><option value="1">📱 أو 💻 نسخة واحدة — 1500 ج</option><option value="2">💻+📱 كمبيوتر + موبايل — 2000 ج</option></select>
  <label>المبلغ المدفوع</label><input class="inp" id="gp" inputmode="decimal" value="1500"><label>طريقة الدفع</label><select class="inp" id="gm"><option>فودافون كاش</option><option>إنستاباي</option><option>تحويل بنكي</option><option>كاش</option><option>أخرى</option></select>
  <button class="btn b-g" style="width:100%;padding:12px;margin-top:14px;font-size:15px" id="gy">✅ فعّل جولد مدى الحياة</button><button class="btn b-ghost" style="width:100%;margin-top:8px" onclick="this.closest('.ov').remove()">إلغاء</button>`);
- d.querySelector('#gy').onclick=async()=>{try{await rpc('mp_admin_set',{p_user:id,p_action:'gold',p_paid:N(d.querySelector('#gp').value),p_method:d.querySelector('#gm').value});d.remove();toast('⭐ اتفعّل جولد');await load();
+ d.querySelector('#gy').onclick=async()=>{try{await rpc('mp_admin_set',{p_user:id,p_action:'gold',p_paid:N(d.querySelector('#gp').value),p_method:d.querySelector('#gm').value});try{await rpc('mp_admin_set',{p_user:id,p_action:'devices',p_days:N(d.querySelector('#gk').value)});}catch(e){}d.remove();toast('⭐ اتفعّل جولد');await load();
   const p=waC(a);if(p)window.open(p+'?text='+encodeURIComponent('🎉 مبروك! إمباور جولد اتفعّل على حسابك ('+a.email+')\nافتح البرنامج وهتلاقي كل حاجة اتفتحت — مدى الحياة.\nشكراً لثقتك في M Power Software 🌹'),'_blank');}catch(e){toast('⚠️ '+e.message);}};}
 function extend(id){const d=modal(`<h3 style="margin:0 0 8px">+ مد التجربة</h3><label>عدد الأيام</label><input class="inp" id="ed" inputmode="numeric" value="3"><button class="btn b-p" style="width:100%;padding:12px;margin-top:12px" id="ey">مد التجربة</button><button class="btn b-ghost" style="width:100%;margin-top:8px" onclick="this.closest('.ov').remove()">إلغاء</button>`);
  d.querySelector('#ey').onclick=async()=>{try{await rpc('mp_admin_set',{p_user:id,p_action:'extend',p_days:Math.max(1,N(d.querySelector('#ed').value))});d.remove();toast('✅ اتمدت التجربة');load();}catch(e){toast('⚠️ '+e.message);}};}
