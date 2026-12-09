@@ -368,7 +368,7 @@ async function vLog(){const b=$('#vb');try{const G=await rpc('mp_admin_logs',{p_
  catch(e){b.innerHTML=`<div class="card err" style="text-align:center;padding:24px">${esc(V7E(e))}</div>`;}}
 // ---- 👤 ملف العميل ----
 // ---- 🛒 المتاجر ----
-const STORE_URL='https://mpowersoftware20-dotcom.github.io/mpower-store/';
+const STORE_URL='https://mpowersoftware20-dotcom.github.io/mpower-pos/store.html';
 async function vSto(){const b=$('#vb');try{const L2=await rpc('mp_admin_stores');
  b.innerHTML=`<div class="card"><b>🛒 المتاجر الأونلاين</b> <small class="muted">(${L2.length})</small> — <small class="muted">الطلبات آخر 30 يوم: ${L2.reduce((s,x)=>s+N(x.orders_30),0)}</small></div>
  <div class="card tbl" style="padding:0;overflow:auto"><table><thead><tr><th>المتجر</th><th>المنتجات</th><th>الصور</th><th>الطلبات</th><th>الحالة</th><th></th></tr></thead><tbody>${L2.map(x=>`<tr><td><b>${esc(x.name||x.shop||'—')}</b><br><a href="${STORE_URL}?s=${encodeURIComponent(x.slug)}" target="_blank" rel="noopener" dir="ltr">${esc(x.slug)}</a><br><small class="muted" dir="ltr">${esc(x.email||'')}</small></td><td>${f(x.items)}</td><td>${f(x.imgs)}</td><td>${f(x.orders)} <small class="muted">(30 يوم: ${f(x.orders_30)})</small></td><td>${x.active?(x.open?'🟢 شغال':'🟡 مش بيستقبل'):'⛔ مقفول من الإدارة'}</td><td><button class="btn ${x.active?'b-x':'b-g'}" style="padding:5px 10px" onclick="stoAct('${x.user_id}',${!x.active})">${x.active?'⛔ اقفله':'▶️ شغّله'}</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted" style="text-align:center;padding:20px">لسه مفيش متاجر</td></tr>'}</tbody></table></div>`;}
