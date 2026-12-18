@@ -119,7 +119,7 @@ function acts(a){const s=st(a),id=a.user_id;let h=`<button class="btn b-navy" on
 // ⭐ المميزات الحصرية — بتتضاف هنا مع كل ميزة حصرية جديدة في البرنامج
 const FEATS=[{k:'vip_theme',n:'👑 الثيم الذهبي',d:'شكل ذهبي فخم لشريط البرنامج — للعملاء المميزين'}];
 const APP_URL='https://mpowersoftware20-dotcom.github.io/mpower-pos/';
-const EDI=e=>e==='pc'?'💻':e==='web'?'🌐':'📱',EDN=e=>e==='pc'?'نسخة الكمبيوتر':e==='web'?'الويب سايت (متصفح)':'نسخة الموبايل';
+const EDI=e=>e==='pc'?'💻':/^web/.test(e)?'🌐':'📱',EDN=e=>e==='pc'?'نسخة الكمبيوتر':e==='web:pc'?'متصفح الكمبيوتر':/^web/.test(e)?'متصفح الموبايل':'نسخة الموبايل';
 const V10E=e=>/mp_admin_eds3|mp_admin_feats|mp_admin_feat_all|mp_admin_dev_del|schema cache|Could not find the function/i.test(e.message||'')?'⚠️ شغّل كود تحديث السيرفر v10 الأول':'⚠️ '+(e.message||e);
 function viewApp(id){window.open(APP_URL+'?view='+encodeURIComponent(id)+'#home','_blank');}
 const EDM=a=>a.max_mobile==null?(N(a.max_dev||a.max_devices)>1?[1,1]:[1,0]):[N(a.max_mobile),N(a.max_pc)];
