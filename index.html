@@ -295,6 +295,7 @@ function cust(id){const a=A(id);if(!a)return toast('الحساب ده مش في 
  <button class="btn b-view" id="cdV">👁️ افتح برنامج العميل <small>(من غير ما يعرف — قراءة بس)</small></button>
  <div class="kv"><span>آخر نسخة داتا على السيرفر</span><b>${a.last_backup?ago(a.last_backup)+(a.backup_size?' · '+(a.backup_size/1048576).toFixed(1)+' ميجا':''):'لسه'}</b></div>
  <div id="cdData" style="margin-top:10px"><button class="btn b-navy" style="width:100%;padding:12px" id="cdLoad">📊 اعرض داتا العميل</button></div>
+ <button class="btn b-d" style="width:100%;padding:12px;margin-top:8px" id="cdDB">🗓️ النسخ اليومية (آخر 30 يوم) — رجّع أي يوم</button>
  <div class="acts" style="margin-top:10px">${(a.plan!=='gold'||GT(a))?`<button class="btn b-g" id="cdG">⭐ تفعيل جولد</button><button class="btn b-or" id="cdT">🎁 جولد تجريبي</button>${GT(a)?'':'<button class="btn b-p" id="cdD">⏳ الأيام</button>'}`:(EDM(a)[0]&&EDM(a)[1]?'':`<button class="btn b-g" id="cdU">⬆️ ضيف ${EDM(a)[1]?'📱 الموبايل':'💻 الكمبيوتر'} (+500)</button>`)}
   ${a.plan==='gold'&&!GT(a)?`<button class="btn b-w" id="cdR">🔄 تجديد الصيانة (${f(CFEE(a))} ج)</button>`:''}<button class="btn b-or" id="cdP">📦 إضافة ملف باك اب</button>${L2.length?'<button class="btn b-d" id="cdX">📱 فك الأجهزة</button>':''}<button class="btn b-ghost" id="cdN">📝 ملاحظة</button></div>
  ${a.email!==SS.email?`<button class="btn b-x" style="width:100%;margin-top:14px;padding:11px;background:#fff;color:#b42318;border:1.5px solid #f3b4b4" id="cdDel">🗑️ حذف الحساب نهائي</button>`:''}`);
@@ -305,7 +306,7 @@ function cust(id){const a=A(id);if(!a)return toast('الحساب ده مش في 
  on('#cdU',async()=>{const [m,p]=EDM(a);if(!confirm('تضيف '+(p?'نسخة الموبايل':'نسخة الكمبيوتر')+' للعميل وتسجّل 500 ج زيادة؟'))return;try{await rpc('mp_admin_set',{p_user:id,p_action:'gold',p_paid:N(a.paid)+500,p_method:a.pay_method||''});await rpc('mp_admin_eds',{p_user:id,p_mobile:Math.max(m,1),p_pc:Math.max(p,1)});d.remove();toast('✅ اتضافت النسخة التانية');load();}catch(e){toast('⚠️ '+e.message);}});
  on('#edS',async()=>{const w=d.querySelector('#edW').value.trim();try{await rpc('mp_admin_eds3',{p_user:id,p_mobile:Math.max(0,N(d.querySelector('#edM').value)),p_pc:Math.max(0,N(d.querySelector('#edP').value)),p_web:w===''?null:Math.max(0,N(w))});d.remove();toast('✅ اتحفظ عدد الأجهزة');await load();cust(id);}catch(e){toast(V10E(e));}});
  on('#ftS',async()=>{const o=Object.assign({},a.features||{});d.querySelectorAll('[data-ft]').forEach(c=>{if(c.checked)o[c.dataset.ft]=true;else delete o[c.dataset.ft];});try{await rpc('mp_admin_feats',{p_user:id,p_feats:o});toast('✅ اتحفظت المميزات — هتظهر عنده أول ما يفتح البرنامج');await load();d.remove();cust(id);}catch(e){toast(V10E(e));}});
- on('#cdV',()=>viewApp(id));
+ on('#cdV',()=>viewApp(id));on('#cdDB',()=>dailyBk(id));
  d.querySelectorAll('[data-dk]').forEach(b=>b.onclick=async()=>{if(!confirm('تطرد الجهاز ده؟ مكانه هيفضى، ولو فتح تاني هيتسجل من جديد لو فيه مكان'))return;try{await rpc('mp_admin_dev_del',{p_user:id,p_device:b.dataset.dk});toast('✅ الجهاز اتطرد');await load();d.remove();cust(id);}catch(e){toast(V10E(e));}});
  on('#cdLoad',async()=>{const box=d.querySelector('#cdData');box.innerHTML='<p class="muted" style="text-align:center">⏳ بحمّل الداتا...</p>';
   try{const {o,buf}=await bkLoad(id);const n=k=>f((o[k]||[]).length),sales=(o.invoices||[]).filter(i=>i.kind==='sale').reduce((x,i)=>x+N(i.net),0);
@@ -465,6 +466,19 @@ function cpage(a,html){VW='cp';CP=a.user_id;if(location.hash!=='#c/'+a.user_id)h
  scrollTo({top:0});const d=$('#app');d.remove=()=>{};return d;}
 function backList(){VW='cust';CP=null;if(location.hash)history.pushState(null,'',location.pathname+location.search);draw();scrollTo({top:0});}
 addEventListener('popstate',()=>{const m=location.hash.match(/^#c\/(.+)$/);if(m){if(A(m[1])&&!(VW==='cp'&&CP===m[1]))cust(m[1]);}else if(VW==='cp'){VW='cust';CP=null;draw();}});
+async function dailyBk(id){const a=A(id);const d=modal(`<h3 style="margin:0 0 4px">🗓️ النسخ اليومية</h3><p class="muted" style="margin:0 0 8px">${esc(a.shop||a.email)} — نسخة لكل يوم، آخر 30 يوم</p><div id="dbL"><p class="muted">⏳ بحمّل...</p></div>`);
+ const box=d.querySelector('#dbL'),H=()=>({apikey:C.key,Authorization:'Bearer '+SS.at});
+ try{await ensure();const r=await fetch(C.url+'/storage/v1/object/list/backups',{method:'POST',headers:Object.assign(H(),{'Content-Type':'application/json'}),body:JSON.stringify({prefix:id+'/daily/',limit:100,sortBy:{column:'name',order:'desc'}})});
+  if(!r.ok)throw new Error('HTTP '+r.status);const L=((await r.json())||[]).filter(x=>/^\d{4}-\d{2}-\d{2}\.json\.gz$/.test(x.name));
+  if(!L.length){box.innerHTML='<p class="muted" style="line-height:1.8">لسه مفيش نسخ يومية للعميل ده.<br>بتبدأ تتعمل لوحدها من إصدار البرنامج 9.9.</p>';return;}
+  box.innerHTML=L.map(x=>`<div class="kv" style="align-items:center"><span><b>📅 ${x.name.slice(0,10)}</b><br><small class="muted">${Math.max(1,Math.round(N(x.metadata&&x.metadata.size)/1024))} كيلو${x.updated_at?' · آخر تحديث '+new Date(x.updated_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):''}</small><div data-i="${x.name}" style="font-size:12px"></div></span><span class="acts"><button class="btn b-ghost" data-v="${x.name}">📊 اعرض</button><button class="btn b-or" data-r="${x.name}">↩️ رجّعها</button></span></div>`).join('');
+  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{const nm=b.dataset.v,t=box.querySelector(`[data-i="${nm}"]`);t.innerHTML='⏳';
+   try{await ensure();const rr=await fetch(C.url+'/storage/v1/object/authenticated/backups/'+id+'/daily/'+nm,{headers:H()});if(!rr.ok)throw new Error('HTTP '+rr.status);
+    const o=JSON.parse(await new Response(new Blob([await rr.arrayBuffer()]).stream().pipeThrough(new DecompressionStream('gzip'))).text()),n=k=>f((o[k]||[]).length);
+    t.innerHTML=`📦 ${n('items')} صنف · 👥 ${n('customers')} عميل · 🧾 ${n('invoices')} فاتورة · 🚚 ${n('purchases')} مشتريات`;}catch(e){t.innerHTML='⚠️ '+esc(e.message);}});
+  box.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const nm=b.dataset.r;if(!confirm('ترجّع للعميل نسخة يوم '+nm.slice(0,10)+'؟\nهيطلعله «داتا جديدة من M Power» ولما يوافق، الداتا اللي عنده هتتبدل بالنسخة دي.'))return;
+   try{await rpc('mp_admin_set',{p_user:id,p_action:'push',p_note:id+'/daily/'+nm,p_method:'نسخة يوم '+nm.slice(0,10)});d.remove();toast('✅ اتبعتت — هتظهر للعميل أول ما يفتح البرنامج');load();}catch(e){toast('⚠️ '+e.message);}});}
+ catch(e){box.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`;}}
 function custOpen(id){if(!A(id))return toast('الحساب ده مش في القايمة');cust(id);}
 function prof(id){const a=A(id);const fl=(k,l,ph,t)=>`<label>${l}</label><input class="inp" id="pr_${k}" value="${esc(a[k]||'')}" placeholder="${ph||''}" ${t?'inputmode="'+t+'"':''}>`;
  const d=modal(`<h3 style="margin:0 0 8px">👤 ملف العميل</h3>${fl('shop','اسم المحل')}${fl('owner_name','اسم صاحب المحل')}
