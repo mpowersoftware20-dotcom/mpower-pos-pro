@@ -40,6 +40,40 @@ table{width:100%;border-collapse:collapse}th{background:var(--navy);color:#fff;p
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.meter{height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin-top:8px}.meter div{height:100%}
 .pf{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;background:#f5f8fc;border-radius:12px;padding:6px 12px;margin-top:8px}.pf .kv{border-bottom:1px dashed #dbe3ee}
 @media(max-width:700px){.grid2{grid-template-columns:1fr}.pf{grid-template-columns:1fr}.vt{padding:8px 10px;font-size:13px}}
+
+/* ===== v10 تصميم جديد ===== */
+:root{--navy:#0d1f3c;--bg:#eef2f8}
+body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:radial-gradient(circle at 100% 0,#e3ebff 0,transparent 40%),radial-gradient(circle at 0 100%,#fff1e2 0,transparent 35%),var(--bg);background-attachment:fixed}
+.top{background:linear-gradient(120deg,#0d1f3c,#16325f 60%,#1d3f78);height:64px;box-shadow:0 4px 20px rgba(13,31,60,.25)}
+.ic{width:38px;height:38px;border-radius:12px;box-shadow:0 4px 12px rgba(242,140,40,.45)}
+.card,.stat,.cust{border-radius:18px;box-shadow:0 2px 12px rgba(15,42,77,.07);border:1px solid #e8edf5}
+.stat{transition:transform .2s,box-shadow .2s}.stat:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,42,77,.12)}
+.stat .b{width:46px;height:46px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.15)}.stat .v{font-size:19px}
+.btn{transition:transform .15s,filter .15s,box-shadow .15s}.btn:hover{filter:brightness(1.05);box-shadow:0 3px 10px rgba(15,42,77,.14)}.btn:active{transform:scale(.95)}
+.vt{transition:.15s}.vt:hover{transform:translateY(-1px)}.vt.on{background:linear-gradient(135deg,#0d1f3c,#1d3f78)}
+.chip.on{background:linear-gradient(135deg,#0d1f3c,#1d3f78)}
+tbody tr{transition:background .15s}tbody tr:hover{background:#f6f9ff}
+th{background:linear-gradient(#16325f,#0d1f3c)}
+.ov{backdrop-filter:blur(4px);background:rgba(10,24,45,.5)}.md{border-radius:22px;max-width:560px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:mdIn .3s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes mdIn{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.sec{background:#f5f8fc;border-radius:14px;padding:10px 12px;margin-top:10px;border:1px solid #e6ecf5}.sec-h{font-weight:800;font-size:13px;margin-bottom:6px}
+.dvr{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed #dbe3ee}.dvr:last-child{border:0}.dvi{width:36px;height:36px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 1px 4px rgba(0,0,0,.08);flex:none}
+.edg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.edg label{margin:0 0 4px;font-size:12px}
+.ft{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;background:#fff;margin:6px 0;cursor:pointer;color:var(--ink);font-weight:400}.ft input{width:20px;height:20px;margin-top:2px;accent-color:#7c3aed}
+.b-p2{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff}
+.b-view{width:100%;margin-top:12px;padding:13px;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;font-size:14px;border-radius:14px;box-shadow:0 6px 18px rgba(79,70,229,.35)}.b-view small{font-weight:600;opacity:.85}
+.b-view2{background:#efe9ff;color:#5b21b6}
+.ftc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px;border-radius:14px;background:#f8f5ff;border:1px solid #e9e0ff;margin-top:8px}
+@media(max-width:560px){.edg{grid-template-columns:1fr 1fr}}
+.cn{cursor:pointer;font-weight:800;color:#16325f;text-decoration:none;border-bottom:2px solid transparent;transition:.15s}.cn:hover{color:#f28c28;border-color:#f28c28}
+.nb{display:inline-block;background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:800;animation:nbp 1.6s ease-in-out infinite}@keyframes nbp{50%{transform:scale(1.08)}}
+tr.newr td{background:#fff8ee}.cust.newr{border-color:#fbbf77;background:#fffaf2}
+.cp-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.cp-hero{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,#0d1f3c,#1d3f78);color:#fff;border-radius:20px;padding:18px 20px;margin-bottom:12px;box-shadow:0 8px 24px rgba(13,31,60,.25);flex-wrap:wrap}
+.cp-hero h2{margin:0;font-size:22px}.cp-sub{color:#c8d6ea;font-size:13px;margin-top:3px}
+.cp-av{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#f28c28,#ffb35c);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;box-shadow:0 6px 16px rgba(242,140,40,.45);flex:none}
+.cp-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:start}.cp-c{padding:18px}
+@media(max-width:900px){.cp-grid{grid-template-columns:1fr}.cp-hero h2{font-size:19px}.cp-pill{flex-basis:100%}}
 </style></head><body>
 <div class="top"><div class="ic">M</div><div><b>لوحة الإدارة</b><small dir="ltr">M Power Software</small></div><div class="grow"></div><span id="who" style="font-size:12px;color:#c8d6ea"></span></div>
 <div class="wrap" id="app"></div>
@@ -65,8 +99,8 @@ function loginView(msg=''){$('#who').textContent='';$('#app').innerHTML=`<form c
   catch(x){$('#lerr').textContent=/already/i.test(x.message)?'الحساب موجود — دوس «دخول»':/confirm/i.test(x.message)?'افتح الإيميل وأكّد الحساب الأول':x.message;}};
  $('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';try{const j=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('#le').value.trim().toLowerCase(),password:$('#lp').value},auth:false});setS(j);await load();}
   catch(x){$('#lerr').textContent=/Invalid login/i.test(x.message)?'الإيميل أو كلمة السر غلط':/not_admin/.test(x.message)?'الإيميل ده مش إيميل الإدارة':x.message;}};}
-async function load(){try{try{L=await rpc('mp_admin_list2');}catch(e2){if(/mp_admin_list2|function|schema cache/i.test(e2.message)){L=await rpc('mp_admin_list');toast('⚠️ شغّل كود التحديث v2 على السيرفر عشان المميزات الجديدة');}else throw e2;}}catch(e){if(/not_admin/.test(e.message)){ls('mpa_s',null);SS=null;return loginView('الإيميل ده مش إيميل الإدارة');}if(e.status===401){ls('mpa_s',null);SS=null;return loginView('ادخل تاني');}return toast('⚠️ '+e.message);}
-  $('#who').textContent=SS.email||'';if(VW==='cust')draw();}
+async function load(quiet){try{try{L=await rpc('mp_admin_list2');}catch(e2){if(/mp_admin_list2|function|schema cache/i.test(e2.message)){L=await rpc('mp_admin_list');toast('⚠️ شغّل كود التحديث v2 على السيرفر عشان المميزات الجديدة');}else throw e2;}}catch(e){if(/not_admin/.test(e.message)){ls('mpa_s',null);SS=null;return loginView('الإيميل ده مش إيميل الإدارة');}if(e.status===401){ls('mpa_s',null);SS=null;return loginView('ادخل تاني');}return toast('⚠️ '+e.message);}
+  $('#who').textContent=SS.email||'';ntfNew();if(VW==='cust'){const m=!quiet&&location.hash.match(/^#c\/(.+)$/);if(m&&A(m[1]))cust(m[1]);else draw();}else if(VW==='cp'&&!quiet){if(A(CP))cust(CP);else backList();}}
 const CL=a=>a.cloud_until?Math.ceil((new Date(a.cloud_until)-Date.now())/864e5):null;
 const CFEE=a=>500;
 const CDATE=a=>a.cloud_until?new Date(a.cloud_until).toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}):'—';
@@ -78,22 +112,39 @@ function pill(a){const s=st(a);if(GT(a))return '<span class="pill p-t" style="ba
 function ago(t){if(!t)return'—';const m=(Date.now()-new Date(t))/6e4;if(m<60)return'من '+Math.max(1,Math.round(m))+' دقيقة';const h=m/60;if(h<24)return'من '+Math.round(h)+' ساعة';const d=Math.round(h/24);return d===1?'امبارح':'من '+d+' يوم';}
 function waC(a){const p=String(a.phone||'').replace(/\D/g,'').replace(/^0/,'20');return p?'https://wa.me/'+p:'';}
 function devN(a){return Array.isArray(a.devices)?a.devices.length:(a.device_id?1:0);}
-function acts(a){const s=st(a),id=a.user_id;let h=`<button class="btn b-navy" onclick="cust('${id}')">👁️ العميل</button>`;
+function acts(a){const s=st(a),id=a.user_id;let h=`<button class="btn b-navy" onclick="cust('${id}')">👤 العميل</button><button class="btn b-view2" title="افتح برنامجه" onclick="viewApp('${id}')">👁️</button>`;
  if(s!=='gold'||GT(a))h+=`<button class="btn b-g" onclick="gold('${id}')">⭐ جولد</button><button class="btn b-or" onclick="gtrial('${id}')">🎁 جولد تجريبي</button>${GT(a)?'':`<button class="btn b-p" onclick="days('${id}')">⏳ الأيام</button>`}`;
  h+=s==='off'?`<button class="btn b-p" onclick="act('${id}','on','ترجّع تشغيل الحساب؟')">▶️ تشغيل</button>`:`<button class="btn b-x" onclick="act('${id}','off','إيقاف الحساب؟ البرنامج هيقف عنده')">⏸️ قفل</button>`;
  if(waC(a))h+=`<a class="btn b-w" style="text-decoration:none" target="_blank" href="${waC(a)}">💬</a>`;return h;}
+// ⭐ المميزات الحصرية — بتتضاف هنا مع كل ميزة حصرية جديدة في البرنامج
+const FEATS=[{k:'vip_theme',n:'👑 الثيم الذهبي',d:'شكل ذهبي فخم لشريط البرنامج — للعملاء المميزين'}];
+const APP_URL='https://mpowersoftware20-dotcom.github.io/mpower-pos/';
+const EDI=e=>e==='pc'?'💻':e==='web'?'🌐':'📱',EDN=e=>e==='pc'?'نسخة الكمبيوتر':e==='web'?'الويب سايت (متصفح)':'نسخة الموبايل';
+const V10E=e=>/mp_admin_eds3|mp_admin_feats|mp_admin_feat_all|mp_admin_dev_del|schema cache|Could not find the function/i.test(e.message||'')?'⚠️ شغّل كود تحديث السيرفر v10 الأول':'⚠️ '+(e.message||e);
+function viewApp(id){window.open(APP_URL+'?view='+encodeURIComponent(id)+'#home','_blank');}
 const EDM=a=>a.max_mobile==null?(N(a.max_dev||a.max_devices)>1?[1,1]:[1,0]):[N(a.max_mobile),N(a.max_pc)];
-function pkg(a){if(a.plan!=='gold')return'';const [m,p]=EDM(a);return [m?'📱 موبايل'+(m>1?' ×'+m:''):'',p?'💻 كمبيوتر'+(p>1?' ×'+p:''):''].filter(Boolean).join(' + ')||'⚠️ مفيش نسخة مفعّلة';}
+function pkg(a){if(a.plan!=='gold')return'';const [m,p]=EDM(a),w=a.max_web==null?0:N(a.max_web);return [m?'📱 موبايل'+(m>1?' ×'+m:''):'',p?'💻 كمبيوتر'+(p>1?' ×'+p:''):'',w?'🌐 ويب'+(w>1?' ×'+w:''):''].filter(Boolean).join(' + ')||'⚠️ مفيش نسخة مفعّلة';}
 function draw(){const q=F.q.toLowerCase(),c={all:L.length,trial:0,gold:0,exp:0,off:0};let rev=0;for(const a of L){c[st(a)]++;rev+=N(a.paid);}
  const R=L.filter(a=>(F.t==='all'||(F.t==='renew'?renewSoon(a):st(a)===F.t))&&(!q||[a.email,a.shop,a.phone,a.owner_name,a.city,a.sold_by,a.activity,a.wa].join(' ').toLowerCase().includes(q)));
  $('#app').innerHTML=tabs()+`<div class="stats">${[['#1f56b3','👥',c.all,'كل العملاء'],['#f28c28','🎁',c.trial,'في التجربة'],['#c99a2e','⭐',c.gold,'جولد'],['#d64545','⛔',c.exp,'تجربة خلصت'],['#1e9e57','💵',f(rev)+' ج','الإيرادات']].map(([k,i,v,l])=>`<div class="stat"><div class="b" style="background:${k}">${i}</div><div><div class="v">${v}</div><div class="l">${l}</div></div></div>`).join('')}</div>
- <div class="bar"><input class="inp" id="q" placeholder="🔍 ابحث بالإيميل أو اسم المحل أو الموبايل" value="${esc(F.q)}">${[['all','الكل'],['trial','🎁 تجريبي'],['gold','⭐ جولد'],['renew','🔔 تجديد قريب'],['exp','⛔ خلصت'],['off','⏸️ موقوف']].map(([k,t])=>`<button class="chip ${F.t===k?'on':''}" onclick="F.t='${k}';draw()">${t}</button>`).join('')}<div class="grow"></div><button class="btn b-or" onclick="aiView()">🤖 محادثات المساعد</button><button class="btn b-ghost" onclick="custCsv()">⬇️ Excel</button><button class="btn b-ghost" onclick="load()">🔄 تحديث</button><button class="btn b-ghost" onclick="ls('mpa_s',null);SS=null;loginView()">🚪 خروج</button></div>
+ <div class="bar"><input class="inp" id="q" placeholder="🔍 ابحث بالإيميل أو اسم المحل أو الموبايل" value="${esc(F.q)}">${[['all','الكل'],['trial','🎁 تجريبي'],['gold','⭐ جولد'],['renew','🔔 تجديد قريب'],['exp','⛔ خلصت'],['off','⏸️ موقوف']].map(([k,t])=>`<button class="chip ${F.t===k?'on':''}" onclick="F.t='${k}';draw()">${t}</button>`).join('')}<div class="grow"></div><button class="btn b-or" onclick="aiView()">🤖 محادثات المساعد</button><button class="btn b-ghost" id="ntB" onclick="ntfAsk()">${ntfLbl()}</button><button class="btn b-ghost" onclick="custCsv()">⬇️ Excel</button><button class="btn b-ghost" onclick="load()">🔄 تحديث</button><button class="btn b-ghost" onclick="ls('mpa_s',null);SS=null;loginView()">🚪 خروج</button></div>
  ${!R.length?'<div class="card muted" style="text-align:center;padding:30px">مفيش عملاء هنا لسه</div>':`
  <div class="card tbl" style="padding:0;overflow:auto"><table><thead><tr><th>المحل</th><th>الإيميل</th><th>الموبايل</th><th>النسخة</th><th>الجهاز</th><th>آخر باك اب</th><th>إجراءات</th></tr></thead><tbody>
- ${R.map(a=>`<tr><td><b>${esc(a.shop||'—')}</b><br><small class="muted">سجّل ${ago(a.created_at)}${a.plan==='gold'&&a.paid?' · دفع '+f(a.paid)+' ج':''}</small>${a.note?`<br><small class="muted">📝 ${esc(a.note)}</small>`:''}</td><td dir="ltr" style="text-align:right">${esc(a.email)}</td><td>${esc(a.phone||'—')}</td><td>${pill(a)}</td><td>${Array.isArray(a.devices)&&a.devices.length?a.devices.map(d=>(d.ed==='pc'?'💻 ':'📱 ')+esc(d.name||'جهاز')+' <small class="muted">'+ago(d.seen)+(d.ver?' · v'+esc(d.ver):'')+'</small>').join('<br>'):esc(a.device_name||'—')}${a.push_at?`<br><small class="${a.push_done_at?'':'muted'}">${a.push_done_at?'✅ الداتا اتحطت':'📦 داتا مستنية'}</small>`:''}</td><td>${a.last_backup?'☁️ '+ago(a.last_backup):'—'}</td><td><div class="acts">${acts(a)}<button class="btn b-ghost" onclick="note('${a.user_id}')">📝</button></div></td></tr>`).join('')}</tbody></table></div>
- <div class="cards">${R.map(a=>`<div class="cust"><div class="r"><b>${esc(a.shop||'—')}</b>${pill(a)}</div><small class="muted" dir="ltr" style="display:block;text-align:right;margin-top:4px">${esc(a.email)} · ${esc(a.phone||'')}</small><small class="muted">${esc(a.device_name||'بدون جهاز')} · ☁️ ${a.last_backup?ago(a.last_backup):'لسه'}</small>${a.note?`<br><small class="muted">📝 ${esc(a.note)}</small>`:''}<div class="acts">${acts(a)}<button class="btn b-ghost" onclick="note('${a.user_id}')">📝</button></div></div>`).join('')}</div>`}`;
+ ${R.map(a=>`<tr class="${NEWS.includes(a.user_id)?'newr':''}"><td><a class="cn" onclick="cust('${a.user_id}')">${NEWS.includes(a.user_id)?'<span class="nb">🆕 جديد</span> ':''}${esc(a.shop||'—')}</a><br><small class="muted">سجّل ${ago(a.created_at)}${a.plan==='gold'&&a.paid?' · دفع '+f(a.paid)+' ج':''}</small>${a.note?`<br><small class="muted">📝 ${esc(a.note)}</small>`:''}</td><td dir="ltr" style="text-align:right">${esc(a.email)}</td><td>${esc(a.phone||'—')}</td><td>${pill(a)}</td><td>${Array.isArray(a.devices)&&a.devices.length?a.devices.map(d=>EDI(d.ed)+' '+esc(d.name||'جهاز')+' <small class="muted">'+ago(d.seen)+(d.ver?' · v'+esc(d.ver):'')+'</small>').join('<br>'):esc(a.device_name||'—')}${a.push_at?`<br><small class="${a.push_done_at?'':'muted'}">${a.push_done_at?'✅ الداتا اتحطت':'📦 داتا مستنية'}</small>`:''}</td><td>${a.last_backup?'☁️ '+ago(a.last_backup):'—'}</td><td><div class="acts">${acts(a)}<button class="btn b-ghost" onclick="note('${a.user_id}')">📝</button></div></td></tr>`).join('')}</tbody></table></div>
+ <div class="cards">${R.map(a=>`<div class="cust ${NEWS.includes(a.user_id)?'newr':''}"><div class="r"><a class="cn" onclick="cust('${a.user_id}')">${NEWS.includes(a.user_id)?'<span class="nb">🆕</span> ':''}${esc(a.shop||'—')}</a>${pill(a)}</div><small class="muted" dir="ltr" style="display:block;text-align:right;margin-top:4px">${esc(a.email)} · ${esc(a.phone||'')}</small><small class="muted">${esc(a.device_name||'بدون جهاز')} · ☁️ ${a.last_backup?ago(a.last_backup):'لسه'}</small>${a.note?`<br><small class="muted">📝 ${esc(a.note)}</small>`:''}<div class="acts">${acts(a)}<button class="btn b-ghost" onclick="note('${a.user_id}')">📝</button></div></div>`).join('')}</div>`}`;
  const qi=$('#q');qi.oninput=()=>{F.q=qi.value;const p=qi.selectionStart;draw();const n=$('#q');n.focus();n.setSelectionRange(p,p);};}
 const A=id=>L.find(x=>x.user_id===id);
+// ===== 🔔 إشعار لما عميل جديد يسجّل =====
+let NEWS=ls('mpa_new')||[];
+const ntfLbl=()=>!('Notification' in window)?'🔕 الإشعارات مش مدعومة':Notification.permission==='granted'?'🔔 الإشعارات شغالة':Notification.permission==='denied'?'🔕 الإشعارات مقفولة':'🔔 فعّل الإشعارات';
+async function ntfAsk(){if(!('Notification' in window))return toast('المتصفح ده مش بيدعم الإشعارات');if(Notification.permission==='denied')return toast('الإشعارات مقفولة من إعدادات المتصفح — افتحها من 🔒 جنب اللينك');
+ const r=await Notification.requestPermission();const b=$('#ntB');if(b)b.textContent=ntfLbl();if(r==='granted')ntfShow('✅ الإشعارات اشتغلت','هيجيلك إشعار أول ما عميل جديد يسجّل','test');}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach((t,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=i?1175:880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,c.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.3);o.start(c.currentTime+t);o.stop(c.currentTime+t+.32);});}catch(e){}}
+async function ntfShow(t,body,tag){try{if('Notification' in window&&Notification.permission==='granted'){const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();const o={body,icon:'icon-192.png',badge:'icon-192.png',tag:tag||'mp',renotify:true,vibrate:[200,100,200]};if(r)r.showNotification(t,o);else new Notification(t,o);}}catch(e){}}
+function ntfNew(){const ids=L.map(a=>a.user_id);let seen=ls('mpa_seen');if(!Array.isArray(seen)){ls('mpa_seen',ids);return;}
+ const nw=L.filter(a=>!seen.includes(a.user_id));if(!nw.length)return;ls('mpa_seen',[...new Set(seen.concat(ids))]);NEWS=[...new Set(NEWS.concat(nw.map(a=>a.user_id)))];ls('mpa_new',NEWS);beep();
+ if(nw.length===1)ntfShow('🆕 عميل جديد سجّل!',(nw[0].shop||'—')+' · '+nw[0].email+(nw[0].phone?' · '+nw[0].phone:''),nw[0].user_id);else ntfShow('🆕 '+nw.length+' عملاء جداد سجّلوا',nw.map(a=>a.shop||a.email).join('، '),'many');
+ toast('🆕 '+(nw.length===1?'عميل جديد: '+(nw[0].shop||nw[0].email):nw.length+' عملاء جداد'));}
 const ERR=m=>/email_exists/.test(m)?'الإيميل ده عليه حساب قبل كده':/short_password/.test(m)?'الباسورد لازم 6 حروف أو أرقام على الأقل':/bad_email/.test(m)?'الإيميل مش مظبوط':m;
 function days(id){const a=A(id),dl=Math.ceil((new Date(a.trial_ends)-Date.now())/864e5);
  const d=modal(`<h3 style="margin:0 0 4px">⏳ أيام التجربة — ${esc(a.shop||a.email)}</h3><div class="kv"><span>فاضل دلوقتي</span><b>${dl>0?dl+' يوم':'خلصت'}</b></div><div class="kv"><span>بتخلص</span><b>${new Date(a.trial_ends).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}</b></div>
@@ -222,8 +273,9 @@ function renew(id){const a=A(id),fee=CFEE(a),dl=CL(a);
  const go=async(days,paid,msg)=>{try{await rpc('mp_admin_cloud',{p_user:id,p_days:days,p_paid:paid});d.remove();toast(msg);await load();}catch(e){toast('⚠️ '+(/mp_admin_cloud|function|schema/.test(e.message)?'شغّل كود السيرفر v4 الأول':e.message));}};
  d.querySelector('#rnY').onclick=()=>go(365*N(d.querySelector('#rny').value),N(d.querySelector('#rnp').value),'✅ اتجدد الاشتراك');
  d.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>go(N(b.dataset.n),0,'✅ اتعدّلت الأيام'));}
-function cust(id){const a=A(id),dl=Math.ceil((new Date(a.trial_ends)-Date.now())/864e5),L2=Array.isArray(a.devices)?a.devices:[];
- const d=modal(`<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${esc(a.shop||'—')}</h3>${pill(a)}</div>
+function cust(id){const a=A(id);if(!a)return toast('الحساب ده مش في القايمة');const dl=Math.ceil((new Date(a.trial_ends)-Date.now())/864e5),L2=Array.isArray(a.devices)?a.devices:[];
+ NEWS=NEWS.filter(x=>x!==id);ls('mpa_new',NEWS);
+ const d=cpage(a,`
  <div class="kv"><span>الإيميل (اسم الدخول)</span><b dir="ltr">${esc(a.email)}</b></div>
  <div class="kv"><span>الباسورد</span><span><small class="muted">متشفّر — محدش يقدر يشوفه</small> <button class="btn b-ghost" style="padding:5px 10px" id="cdPw">🔑 باسورد جديد</button></span></div>
  <div class="kv"><span>الموبايل</span><b>${esc(a.phone||'—')}</b></div>
@@ -232,9 +284,15 @@ function cust(id){const a=A(id),dl=Math.ceil((new Date(a.trial_ends)-Date.now())
  <div class="kv"><span>سجّل</span><b>${ago(a.created_at)}</b></div>
  <div class="kv"><span>النسخة</span><b>${GT(a)?'⭐ جولد تجريبي — باقي '+GTL(a)+' يوم (لحد '+new Date(a.gold_trial_until).toLocaleDateString('ar-EG')+') وبعدها يرجع تجربة لوحده':a.plan==='gold'?'⭐ جولد — '+pkg(a)+(a.paid?' · دفع '+f(a.paid)+' ج':''):(dl>0?'🎁 تجربة — باقي '+dl+' يوم':'⛔ التجربة خلصت')}</b></div>
  ${a.plan==='gold'?`<div class="kv"><span>☁️ الصيانة والتخزين</span><b style="color:${CL(a)!=null&&CL(a)<=30?'#b42318':'inherit'}">لحد ${CDATE(a)}${CL(a)!=null?(CL(a)>0?' · باقي '+CL(a)+' يوم':' · خلص'):''}${N(a.cloud_paid)?' · اتدفع '+f(a.cloud_paid)+' ج':''}</b></div>`:''}
- <div class="kv"><span>الأجهزة</span><b>${L2.length?L2.map(x=>(x.ed==='pc'?'💻 ':'📱 ')+esc(x.name||'جهاز')+(x.ver?' <small class="muted">إصدار '+esc(x.ver)+' · '+ago(x.seen)+'</small>':' <small class="muted">'+ago(x.seen)+'</small>')).join('<br>'):'—'}</b></div>
- ${a.plan==='gold'?`<div style="background:#fff8e6;border-radius:12px;padding:10px;margin-top:8px"><b style="font-size:13px">عدد الأجهزة لكل نسخة</b> <small class="muted">(0 = النسخة مقفولة)</small>
-  <div style="display:flex;gap:8px;margin-top:6px;align-items:flex-end"><div style="flex:1"><label style="margin:0 0 4px">📱 الموبايل</label><input class="inp" id="edM" inputmode="numeric" value="${EDM(a)[0]}"></div><div style="flex:1"><label style="margin:0 0 4px">💻 الكمبيوتر</label><input class="inp" id="edP" inputmode="numeric" value="${EDM(a)[1]}"></div><button class="btn b-navy" id="edS" style="padding:12px">حفظ</button></div></div>`:`<p class="muted" style="font-size:12px;margin:6px 0 0">التجربة: جهاز موبايل واحد + جهاز كمبيوتر واحد.</p>`}
+ <div class="sec"><div class="sec-h">🖥️ الأجهزة المفتوحة دلوقتي</div>${L2.length?L2.map(x=>`<div class="dvr"><span class="dvi">${EDI(x.ed)}</span><span style="flex:1;min-width:0"><b>${esc(x.name||'جهاز')}</b><br><small class="muted">${EDN(x.ed)} · ${ago(x.seen)}${x.ver?' · إصدار '+esc(x.ver):''}</small></span><button class="btn b-x" style="padding:6px 10px" data-dk="${esc(x.id)}">طرد</button></div>`).join(''):'<p class="muted" style="margin:6px 0">مفيش أجهزة داخلة دلوقتي</p>'}</div>
+ ${a.plan==='gold'?`<div class="sec" style="background:#fff8e6"><div class="sec-h">🔢 عدد الأجهزة المسموح بيها <small class="muted">(0 = مقفول)</small></div>
+  <div class="edg"><div><label>📱 الموبايل</label><input class="inp" id="edM" inputmode="numeric" value="${EDM(a)[0]}"></div><div><label>💻 الكمبيوتر</label><input class="inp" id="edP" inputmode="numeric" value="${EDM(a)[1]}"></div><div><label>🌐 الويب سايت</label><input class="inp" id="edW" inputmode="numeric" value="${a.max_web==null?'':N(a.max_web)}" placeholder="مع النسخة"></div></div>
+  <small class="muted" style="display:block;line-height:1.7;margin-top:6px">${a.max_web==null?'🌐 الويب دلوقتي <b>بيتحسب مع نسخته</b> (النظام القديم). اكتب رقم عشان يبقى ليه عدد منفصل — والأجهزة هتتسجل من جديد لوحدها.':'كل نوع ليه عدده لوحده — ميقدرش يفتح أكتر من كده ولا يفتح نفس النوع على جهازين زيادة.'}</small>
+  <button class="btn b-navy" id="edS" style="width:100%;margin-top:8px;padding:11px">💾 حفظ عدد الأجهزة</button></div>`:`<p class="muted" style="font-size:12px;margin:6px 0 0">التجربة: جهاز واحد لكل نوع.</p>`}
+<!--COL2--> <div class="sec" style="background:#f6f0ff;margin-top:0"><div class="sec-h">⭐ المميزات الحصرية <small class="muted">(بتظهر للعميل ده بس)</small></div>
+  ${FEATS.map(x=>`<label class="ft"><input type="checkbox" data-ft="${x.k}" ${(a.features||{})[x.k]?'checked':''}><span><b>${esc(x.n)}</b><br><small class="muted">${esc(x.d)}</small></span></label>`).join('')||'<p class="muted">لسه مفيش مميزات حصرية</p>'}
+  <button class="btn b-p2" id="ftS" style="width:100%;margin-top:8px;padding:11px">💾 حفظ المميزات</button></div>
+ <button class="btn b-view" id="cdV">👁️ افتح برنامج العميل <small>(من غير ما يعرف — قراءة بس)</small></button>
  <div class="kv"><span>آخر نسخة داتا على السيرفر</span><b>${a.last_backup?ago(a.last_backup)+(a.backup_size?' · '+(a.backup_size/1048576).toFixed(1)+' ميجا':''):'لسه'}</b></div>
  <div id="cdData" style="margin-top:10px"><button class="btn b-navy" style="width:100%;padding:12px" id="cdLoad">📊 اعرض داتا العميل</button></div>
  <div class="acts" style="margin-top:10px">${(a.plan!=='gold'||GT(a))?`<button class="btn b-g" id="cdG">⭐ تفعيل جولد</button><button class="btn b-or" id="cdT">🎁 جولد تجريبي</button>${GT(a)?'':'<button class="btn b-p" id="cdD">⏳ الأيام</button>'}`:(EDM(a)[0]&&EDM(a)[1]?'':`<button class="btn b-g" id="cdU">⬆️ ضيف ${EDM(a)[1]?'📱 الموبايل':'💻 الكمبيوتر'} (+500)</button>`)}
@@ -245,7 +303,10 @@ function cust(id){const a=A(id),dl=Math.ceil((new Date(a.trial_ends)-Date.now())
  on('#cdG',()=>{d.remove();gold(id);});on('#cdT',()=>{d.remove();gtrial(id);});on('#cdDel',()=>{d.remove();delAcc(id);});on('#cdR',()=>{d.remove();renew(id);});on('#cdPw',()=>{d.remove();pass(id);});on('#cdD',()=>{d.remove();days(id);});on('#cdP',()=>{d.remove();push(id);});on('#cdN',()=>{d.remove();note(id);});
  on('#cdX',()=>{d.remove();act(id,'unbind','فك كل الأجهزة؟ العميل هيدخل تاني بالإيميل والباسورد من أي جهاز');});
  on('#cdU',async()=>{const [m,p]=EDM(a);if(!confirm('تضيف '+(p?'نسخة الموبايل':'نسخة الكمبيوتر')+' للعميل وتسجّل 500 ج زيادة؟'))return;try{await rpc('mp_admin_set',{p_user:id,p_action:'gold',p_paid:N(a.paid)+500,p_method:a.pay_method||''});await rpc('mp_admin_eds',{p_user:id,p_mobile:Math.max(m,1),p_pc:Math.max(p,1)});d.remove();toast('✅ اتضافت النسخة التانية');load();}catch(e){toast('⚠️ '+e.message);}});
- on('#edS',async()=>{try{await rpc('mp_admin_eds',{p_user:id,p_mobile:Math.max(0,N(d.querySelector('#edM').value)),p_pc:Math.max(0,N(d.querySelector('#edP').value))});d.remove();toast('✅ اتحفظ عدد الأجهزة');load();}catch(e){toast('⚠️ '+e.message);}});
+ on('#edS',async()=>{const w=d.querySelector('#edW').value.trim();try{await rpc('mp_admin_eds3',{p_user:id,p_mobile:Math.max(0,N(d.querySelector('#edM').value)),p_pc:Math.max(0,N(d.querySelector('#edP').value)),p_web:w===''?null:Math.max(0,N(w))});d.remove();toast('✅ اتحفظ عدد الأجهزة');await load();cust(id);}catch(e){toast(V10E(e));}});
+ on('#ftS',async()=>{const o=Object.assign({},a.features||{});d.querySelectorAll('[data-ft]').forEach(c=>{if(c.checked)o[c.dataset.ft]=true;else delete o[c.dataset.ft];});try{await rpc('mp_admin_feats',{p_user:id,p_feats:o});toast('✅ اتحفظت المميزات — هتظهر عنده أول ما يفتح البرنامج');await load();d.remove();cust(id);}catch(e){toast(V10E(e));}});
+ on('#cdV',()=>viewApp(id));
+ d.querySelectorAll('[data-dk]').forEach(b=>b.onclick=async()=>{if(!confirm('تطرد الجهاز ده؟ مكانه هيفضى، ولو فتح تاني هيتسجل من جديد لو فيه مكان'))return;try{await rpc('mp_admin_dev_del',{p_user:id,p_device:b.dataset.dk});toast('✅ الجهاز اتطرد');await load();d.remove();cust(id);}catch(e){toast(V10E(e));}});
  on('#cdLoad',async()=>{const box=d.querySelector('#cdData');box.innerHTML='<p class="muted" style="text-align:center">⏳ بحمّل الداتا...</p>';
   try{const {o,buf}=await bkLoad(id);const n=k=>f((o[k]||[]).length),sales=(o.invoices||[]).filter(i=>i.kind==='sale').reduce((x,i)=>x+N(i.net),0);
    box.innerHTML=`<div style="background:#f5f8fc;border-radius:12px;padding:10px">
@@ -296,8 +357,12 @@ const KIND={gold:'⭐ جولد',cloud:'☁️ صيانة / سحابة',device:'�
 const FD=t=>t?new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}):'—';
 const FDT=t=>t?new Date(t).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'—';
 function waLink(a,msg){const p=String(a.wa||a.phone||'').replace(/\D/g,'').replace(/^0/,'20');return p?'https://wa.me/'+p+(msg?'?text='+encodeURIComponent(msg):''):'';}
-function tabs(){return`<div class="vtabs">${[['cust','👥 العملاء'],['dash','📊 لوحة الأرقام'],['pays','💰 المدفوعات'],['ren','🔔 التجديدات'],['sto','🛒 المتاجر'],['ntc','📣 الإشعارات'],['log','🕵️ السجل']].map(([k,t])=>`<button class="vt ${VW===k?'on':''}" onclick="VW='${k}';view()">${t}</button>`).join('')}</div>`;}
-function view(){if(VW==='cust')return draw();const h=tabs()+'<div id="vb"><div class="card muted" style="text-align:center;padding:30px">⏳ بحمّل...</div></div>';$('#app').innerHTML=h;({dash:vDash,pays:vPays,ren:vRen,ntc:vNtc,log:vLog,sto:vSto}[VW])();}
+function tabs(){return`<div class="vtabs">${[['cust','👥 العملاء'+(NEWS.length?' <span class="nb">'+NEWS.length+'</span>':'')],['dash','📊 لوحة الأرقام'],['pays','💰 المدفوعات'],['ren','🔔 التجديدات'],['sto','🛒 المتاجر'],['ntc','📣 الإشعارات'],['log','🕵️ السجل'],['ft','⭐ المميزات']].map(([k,t])=>`<button class="vt ${VW===k?'on':''}" onclick="VW='${k}';view()">${t}</button>`).join('')}</div>`;}
+function view(){if(VW==='cust')return draw();const h=tabs()+'<div id="vb"><div class="card muted" style="text-align:center;padding:30px">⏳ بحمّل...</div></div>';$('#app').innerHTML=h;({dash:vDash,pays:vPays,ren:vRen,ntc:vNtc,log:vLog,sto:vSto,ft:vFt}[VW])();}
+// ---- ⭐ المميزات الحصرية ----
+function vFt(){const b=$('#vb');b.innerHTML=`<div class="card"><h3 style="margin:0 0 6px">⭐ المميزات الحصرية</h3><p class="muted" style="margin:0 0 10px;line-height:1.8">كل ميزة حصرية بتظهر بس للعملاء اللي انت مفعّلها ليهم. فعّلها لعميل واحد من صفحته («👤 العميل»)، أو لكل العملاء مرة واحدة من هنا.</p>
+ ${FEATS.map(x=>{const on=L.filter(a=>(a.features||{})[x.k]);return `<div class="ftc"><div style="flex:1;min-width:0"><b>${esc(x.n)}</b><br><small class="muted">${esc(x.d)}</small><br><small>مفعّلة عند <b>${on.length}</b> عميل${on.length?': '+on.slice(0,6).map(a=>esc(a.shop||a.email)).join('، ')+(on.length>6?' …':''):''}</small></div><div class="acts"><button class="btn b-p" onclick="ftAll('${x.k}',true)">✅ للكل</button><button class="btn b-x" onclick="ftAll('${x.k}',false)">⛔ اقفلها للكل</button></div></div>`;}).join('')||'<p class="muted">لسه مفيش مميزات حصرية</p>'}</div>`;}
+async function ftAll(k,on){const x=FEATS.find(z=>z.k===k);if(!confirm((on?'تفعّل ':'تقفل ')+x.n+' لكل العملاء؟'))return;try{const r=await rpc('mp_admin_feat_all',{p_key:k,p_on:on});toast('✅ اتعمل لـ '+N(r.n)+' عميل');await load();VW='ft';view();}catch(e){toast(V10E(e));}}
 // ---- 📊 لوحة الأرقام ----
 async function vDash(){const b=$('#vb');try{const d=await rpc('mp_admin_dash');const mx=Math.max(1,...d.months.map(x=>N(x.v)));
  const st=(c,i,v,l)=>`<div class="stat"><div class="b" style="background:${c}">${i}</div><div><div class="v">${v}</div><div class="l">${l}</div></div></div>`;
@@ -391,6 +456,15 @@ async function stoMenu(id){let x=(window._STO||[]).find(y=>y.user_id===id);if(!x
  const sp=d.querySelector('#spY');if(sp)sp.onclick=()=>{if(!confirm('تفعّل المتجر للعميل ده؟'))return;done(rpc('mp_admin_store_pay',{p_user:id,p_amount:N(d.querySelector('#spA').value),p_method:d.querySelector('#spM').value.trim()}),'⭐ المتجر اتفعّل والدفعة اتسجلت');};
  const sl=d.querySelector('#slY');if(sl)sl.onclick=()=>{if(!confirm('تقفل المتجر؟ الزباين هيشوفوا «المتجر مقفول مؤقتاً»'))return;done(rpc('mp_admin_store_lock',{p_user:id}),'🔒 اتقفل');};
  const sa=d.querySelector('#saY');if(sa)sa.onclick=()=>done(rpc('mp_admin_store_active',{p_user:id,p_on:x.active===false}),'✅ تمام');}
+let CP=null;
+function cpage(a,html){VW='cp';CP=a.user_id;if(location.hash!=='#c/'+a.user_id)history.pushState(null,'','#c/'+a.user_id);
+ const [c1,c2]=html.split('<!--COL2-->'),ini=String(a.shop||a.email||'?').trim().charAt(0);
+ $('#app').innerHTML=tabs()+`<div class="cp-top"><button class="btn b-ghost" onclick="backList()">→ رجوع للعملاء</button><div class="grow"></div><button class="btn b-ghost" onclick="load()">🔄 تحديث</button></div>
+ <div class="cp-hero"><div class="cp-av">${esc(ini)}</div><div style="flex:1;min-width:0"><h2>${esc(a.shop||'—')}</h2><div class="cp-sub"><span dir="ltr">${esc(a.email)}</span>${a.phone?' · '+esc(a.phone):''}${a.city?' · 📍 '+esc(a.city):''}</div></div><div class="cp-pill">${pill(a)}</div></div>
+ <div class="cp-grid"><div class="card cp-c">${c1}</div><div class="card cp-c">${c2||''}</div></div>`;
+ scrollTo({top:0});const d=$('#app');d.remove=()=>{};return d;}
+function backList(){VW='cust';CP=null;if(location.hash)history.pushState(null,'',location.pathname+location.search);draw();scrollTo({top:0});}
+addEventListener('popstate',()=>{const m=location.hash.match(/^#c\/(.+)$/);if(m){if(A(m[1])&&!(VW==='cp'&&CP===m[1]))cust(m[1]);}else if(VW==='cp'){VW='cust';CP=null;draw();}});
 function custOpen(id){if(!A(id))return toast('الحساب ده مش في القايمة');cust(id);}
 function prof(id){const a=A(id);const fl=(k,l,ph,t)=>`<label>${l}</label><input class="inp" id="pr_${k}" value="${esc(a[k]||'')}" placeholder="${ph||''}" ${t?'inputmode="'+t+'"':''}>`;
  const d=modal(`<h3 style="margin:0 0 8px">👤 ملف العميل</h3>${fl('shop','اسم المحل')}${fl('owner_name','اسم صاحب المحل')}
@@ -416,7 +490,8 @@ async function custLog(id){const a=A(id);const d=modal(`<h3 style="margin:0 0 8p
 function csv(name,rows){const s='﻿'+rows.map(r=>r.map(v=>{const x=String(v??'');return/[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;}).join(',')).join('\r\n');download(new Blob([s],{type:'text/csv;charset=utf-8'}),name+'-'+today()+'.csv');}
 function custCsv(){csv('عملاء-M-Power',[['المحل','صاحب المحل','الإيميل','الموبايل','المحافظة','النشاط','المندوب','النسخة','سجّل','المدفوع','الصيانة لحد','ملاحظة']].concat(L.map(a=>[a.shop,a.owner_name,a.email,a.phone,a.city,a.activity,a.sold_by,GT(a)?'جولد تجريبي':{gold:'جولد',trial:'تجربة',exp:'تجربة خلصت',off:'موقوف'}[st(a)],FD(a.created_at),a.paid,a.cloud_until?FD(a.cloud_until):'',a.note])));}
 
-SS=ls('mpa_s');if(SS)load();else loginView();setInterval(()=>{if(SS&&!document.querySelector('.ov'))load();},60000);
+SS=ls('mpa_s');if(SS)load();else loginView();setInterval(()=>{if(SS&&!document.querySelector('.ov'))load(true);},60000);
+if('serviceWorker' in navigator&&/^https/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 let AIM=[],AIF='all',AIQ='';
 async function aiView(){$('#app').innerHTML='<div class="card muted" style="text-align:center;padding:30px">⏳ بنحمّل المحادثات…</div>';
