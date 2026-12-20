@@ -230,16 +230,29 @@ function devs(id){const a=A(id),L2=Array.isArray(a.devices)?a.devices:[];
  const go=async(ac,x)=>{try{await rpc('mp_admin_set',Object.assign({p_user:id,p_action:ac},x));d.remove();toast('✅ تمام');load();}catch(e){toast('⚠️ '+e.message);}};
  d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go('kick',{p_note:b.dataset.k}));d.querySelector('#dvs').onclick=()=>go('devices',{p_days:Math.max(1,N(d.querySelector('#dvn').value))});const u=d.querySelector('#dvu');if(u)u.onclick=()=>go('unbind',{});}
 function push(id){const a=A(id);const d=modal(`<h3 style="margin:0 0 8px">📦 إضافة ملف باك اب للعميل</h3><p class="muted">${esc(a.shop||a.email)}</p>
- <p style="line-height:1.8;font-size:13px">ارفع ملف <b>Excel (.xlsx)</b> — أصناف / عملاء / موردين — أو ملف <b>نسخة كاملة</b> من البرنامج (.json.gz أو .json).<br>أول ما العميل يفتح البرنامج والنت شغال، هيطلعله «داتا جديدة من M Power» ويحطها بدوسة.</p>
- <input type="file" id="pf" accept=".xlsx,.json,.gz" class="inp"><label>ملاحظة تظهر للعميل (اختياري)</label><input class="inp" id="pn" placeholder="مثلاً: أصناف البرنامج القديم">
+ <p style="line-height:1.8;font-size:13px">ارفع ملف <b>Excel (.xlsx)</b> — أصناف / عملاء / موردين — أو ملف <b>نسخة كاملة</b> من البرنامج (.json أو .json.gz أو .zip). ملف الـ json بيتضغط لوحده قبل الرفع.<br>أول ما العميل يفتح البرنامج والنت شغال، هيطلعله «داتا جديدة من M Power» ويحطها بدوسة.</p>
+ <input type="file" id="pf" accept=".xlsx,.json,.gz,.zip" class="inp"><label>ملاحظة تظهر للعميل (اختياري)</label><input class="inp" id="pn" placeholder="مثلاً: أصناف البرنامج القديم">
  <button class="btn b-or" style="width:100%;margin-top:12px;padding:12px" id="pfy">⬆️ ارفع للعميل</button>${a.push_at?`<p class="muted" style="font-size:12px">آخر رفع: ${ago(a.push_at)} — ${a.push_done_at?'✅ اتحط عند العميل':'⏳ لسه'}</p>`:''}`);
- d.querySelector('#pfy').onclick=async()=>{const fl=d.querySelector('#pf').files[0];if(!fl)return toast('اختار الملف');if(!/\.(xlsx|json|gz)$/i.test(fl.name))return toast('الملف لازم xlsx أو json أو gz');
-  const b=d.querySelector('#pfy');b.disabled=true;b.textContent='⏳ بيترفع...';
-  try{await ensure();const nm=fl.name.replace(/[^A-Za-z0-9._-]+/g,'_');const path=id+'/push/'+Date.now()+'-'+nm;
-   const r=await fetch(C.url+'/storage/v1/object/backups/'+path,{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+SS.at,'Content-Type':fl.type||'application/octet-stream','x-upsert':'true'},body:fl});
-   if(!r.ok)throw new Error('الرفع فشل (HTTP '+r.status+')');
-   await rpc('mp_admin_set',{p_user:id,p_action:'push',p_note:path,p_method:d.querySelector('#pn').value.trim()});d.remove();toast('✅ اترفع — هيظهر للعميل أول ما يفتح');load();}
-  catch(e){b.disabled=false;b.textContent='⬆️ ارفع';toast('⚠️ '+e.message);}};}
+ d.querySelector('#pfy').onclick=async()=>{const fl=d.querySelector('#pf').files[0];if(!fl)return toast('اختار الملف');if(!/\.(xlsx|json|gz|zip)$/i.test(fl.name))return toast('الملف لازم xlsx أو json أو gz أو zip');
+  const b=d.querySelector('#pfy');b.disabled=true;const st=t=>b.textContent=t;
+  try{await ensure();let body=fl,nm=fl.name.replace(/[^A-Za-z0-9._-]+/g,'_'),ct=fl.type||'application/octet-stream';
+   if(/\.(json|zip)$/i.test(fl.name)){st('⏳ بضغط الملف...');let txt;
+    if(/\.zip$/i.test(fl.name)){txt=await pzJson(await fl.arrayBuffer());if(!txt)throw new Error('مفيش ملف json جوه الـ zip');}else txt=await fl.text();
+    try{const o=JSON.parse(txt);if(!['pos_std','alagwany'].includes(o.app))throw 0;}catch(e){throw new Error('الملف ده مش نسخة من البرنامج');}
+    body=new Blob([await pzGz(txt)],{type:'application/gzip'});ct='application/gzip';nm=(nm.replace(/\.(json|zip)$/i,'')||'data')+'.json.gz';}
+   const path=id+'/push/'+Date.now()+'-'+nm;
+   await new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST',C.url+'/storage/v1/object/backups/'+path);x.setRequestHeader('apikey',C.key);x.setRequestHeader('Authorization','Bearer '+SS.at);x.setRequestHeader('Content-Type',ct);x.setRequestHeader('x-upsert','true');x.timeout=15*60*1000;
+    x.upload.onprogress=e=>{if(e.lengthComputable)st('⏳ بيترفع '+Math.round(e.loaded/e.total*100)+'% ('+(e.total/1048576).toFixed(1)+' ميجا)');};
+    x.onload=()=>x.status<300?res():rej(new Error('الرفع فشل (HTTP '+x.status+') '+(x.responseText||'').slice(0,100)));x.onerror=()=>rej(new Error('النت فصل أثناء الرفع'));x.ontimeout=()=>rej(new Error('الرفع أخد وقت طويل ووقف — جرّب تاني'));x.send(body);});
+   st('⏳ بسجّل...');await rpc('mp_admin_set',{p_user:id,p_action:'push',p_note:path,p_method:d.querySelector('#pn').value.trim()});d.remove();toast('✅ اترفع — هيظهر للعميل أول ما يفتح');load();}
+  catch(e){b.disabled=false;st('⬆️ ارفع');toast('⚠️ '+e.message);}};}
+async function pzGz(str){const b=new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));return new Uint8Array(await new Response(b).arrayBuffer());}
+async function pzJson(buf){const u8=new Uint8Array(buf),dv=new DataView(buf);let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)return null;
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const td=new TextDecoder();
+  for(let i=0;i<n;i++){const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
+    if(!/\.json$/i.test(name))continue;const s0=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),data=u8.subarray(s0,s0+cs);
+    if(m===0)return td.decode(data);const r=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(r).text();}
+  return null;}
 // ---- تحويل داتا العميل لـ Excel (نفس شكل البرنامج) ----
 const S={set:{}},r2=v=>Math.round(N(v)*100)/100,today=()=>new Date().toISOString().slice(0,10),nowT=()=>new Date().toTimeString().slice(0,5),audit=()=>{},saveSet=async()=>{};
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
