@@ -500,7 +500,6 @@ function waLink(a,msg){const p=String(a.wa||a.phone||'').replace(/\D/g,'').repla
 function tabs(){return`<div class="vtabs">${[['cust','👥 العملاء'+(NEWS.length?' <span class="nb">'+NEWS.length+'</span>':'')],['dash','📊 لوحة الأرقام'],['pays','💰 المدفوعات'],['ren','🔔 التجديدات'],['sto','🛒 المتاجر'],['ntc','📣 الإشعارات'],['log','🕵️ السجل'],['theme','🎨 الديزاين'],['ft','⭐ المميزات']].map(([k,t])=>`<button class="vt ${VW===k?'on':''}" onclick="VW='${k}';view()">${t}</button>`).join('')}</div>`;}
 function view(){if(VW==='cust')return draw();const h=tabs()+'<div id="vb"><div class="card muted" style="text-align:center;padding:30px">⏳ بحمّل...</div></div>';$('#app').innerHTML=h;({dash:vDash,pays:vPays,ren:vRen,ntc:vNtc,log:vLog,sto:vSto,theme:vTheme,ft:vFt}[VW])();}
 // ---- 🎨 الديزاين ----
-const val=id=>{const e=$("#"+id);return e?e.value:"";};
 const TH_APPS=[['pos','🖥️ M Power (كمبيوتر + موبايل)'],['admin','🛠️ صفحة الإدارة'],['store','🛒 المتجر الأونلاين']];
 const TH_DES=[['none','بدون (عادي)'],['ny2027','🎆 راس السنة 2027'],['ramadan','🏮 رمضان']];
 let TH_MAP={};
@@ -515,11 +514,11 @@ async function vTheme(){const b=$('#vb');let cfg=[];try{cfg=await rpc('mp_theme_
    <div style="font-size:13px;color:var(--mut);margin-top:6px">سيب التواريخ فاضية عشان يشتغل على طول من غير وقت محدد.</div>
    <div class="acts" style="margin-top:12px"><button class="btn b-g" id="thSaveB" onclick="thSave()">💾 حفظ</button></div></div>
    <div class="card"><b>الوضع الحالي</b>${TH_APPS.map(([k,t])=>{const c=TH_MAP[k]||{};const per=c.from_date?` · من ${c.from_date} لـ ${c.to_date||'…'}`:(c.design&&c.design!=='none'?' · على طول':'');return `<div class="kv"><span>${t}</span><b>${desName(c.design)}${per}</b></div>`;}).join('')}</div>`;
-  const fill=()=>{const c=TH_MAP[val('thApp')]||{};$('#thDes').value=c.design||'none';$('#thFrom').value=c.from_date||'';$('#thTo').value=c.to_date||'';};
+  const fill=()=>{const c=TH_MAP[($('#thApp')||{}).value]||{};$('#thDes').value=c.design||'none';$('#thFrom').value=c.from_date||'';$('#thTo').value=c.to_date||'';};
   $('#thApp').onchange=fill;fill();}
-async function thSave(){const bt=$('#thSaveB');if(bt)bt.disabled=true;try{const f=val('thFrom')||null,t=val('thTo')||null;if(f&&t&&t<f){if(bt)bt.disabled=false;return toast('«لحد يوم» لازم يكون بعد «من يوم»');}
-  await rpc('mp_theme_set',{p_app:val('thApp'),p_design:val('thDes'),p_from:f,p_to:t});toast('✅ اتحفظ الديزاين');
-  if(val('thApp')==='admin')themeLoad();vTheme();}
+async function thSave(){const bt=$('#thSaveB');if(bt)bt.disabled=true;try{const f=($('#thFrom')||{}).value||null,t=($('#thTo')||{}).value||null;if(f&&t&&t<f){if(bt)bt.disabled=false;return toast('«لحد يوم» لازم يكون بعد «من يوم»');}
+  await rpc('mp_theme_set',{p_app:($('#thApp')||{}).value,p_design:($('#thDes')||{}).value,p_from:f,p_to:t});toast('✅ اتحفظ الديزاين');
+  if(($('#thApp')||{}).value==='admin')themeLoad();vTheme();}
   catch(e){if(bt)bt.disabled=false;toast(/not_admin/.test(e.message||'')?'⚠️ الحساب ده مش أدمن':/function|schema|does not exist/i.test(e.message||'')?'⚠️ شغّل كود السيرفر v14 الأول':'⚠️ '+(e.message||''));}}
 // ---- ⭐ المميزات الحصرية ----
 function vFt(){const b=$('#vb');b.innerHTML=`<div class="card"><h3 style="margin:0 0 6px">⭐ المميزات الحصرية</h3><p class="muted" style="margin:0 0 10px;line-height:1.8">كل ميزة حصرية بتظهر بس للعملاء اللي انت مفعّلها ليهم. فعّلها لعميل واحد من صفحته («👤 العميل»)، أو لكل العملاء مرة واحدة من هنا.</p>
