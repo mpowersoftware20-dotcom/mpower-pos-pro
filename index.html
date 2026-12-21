@@ -500,6 +500,7 @@ function waLink(a,msg){const p=String(a.wa||a.phone||'').replace(/\D/g,'').repla
 function tabs(){return`<div class="vtabs">${[['cust','👥 العملاء'+(NEWS.length?' <span class="nb">'+NEWS.length+'</span>':'')],['dash','📊 لوحة الأرقام'],['pays','💰 المدفوعات'],['ren','🔔 التجديدات'],['sto','🛒 المتاجر'],['ntc','📣 الإشعارات'],['log','🕵️ السجل'],['theme','🎨 الديزاين'],['ft','⭐ المميزات']].map(([k,t])=>`<button class="vt ${VW===k?'on':''}" onclick="VW='${k}';view()">${t}</button>`).join('')}</div>`;}
 function view(){if(VW==='cust')return draw();const h=tabs()+'<div id="vb"><div class="card muted" style="text-align:center;padding:30px">⏳ بحمّل...</div></div>';$('#app').innerHTML=h;({dash:vDash,pays:vPays,ren:vRen,ntc:vNtc,log:vLog,sto:vSto,theme:vTheme,ft:vFt}[VW])();}
 // ---- 🎨 الديزاين ----
+const val=id=>{const e=$("#"+id);return e?e.value:"";};
 const TH_APPS=[['pos','🖥️ M Power (كمبيوتر + موبايل)'],['admin','🛠️ صفحة الإدارة'],['store','🛒 المتجر الأونلاين']];
 const TH_DES=[['none','بدون (عادي)'],['ny2027','🎆 راس السنة 2027'],['ramadan','🏮 رمضان']];
 let TH_MAP={};
