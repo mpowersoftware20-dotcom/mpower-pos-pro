@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse}th{background:var(--navy);color:#fff;p
 .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;z-index:30}
 .cards{display:none}
-@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.tbl{display:none}.cards{display:block}.cust{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(15,42,77,.08)}.cust .r{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.r .pill{max-width:100%}.cust .acts{margin-top:10px}}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.tbl{display:none}.cards{display:block}.cust{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(15,42,77,.08)}.cust .r{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.r .pill{max-width:100%}.stline{flex-basis:100%;width:100%;order:9;margin-top:2px;text-align:right}.cust .acts{margin-top:10px}}
 .foot{text-align:center;color:#8a97ab;font-size:11px;margin:20px 0}
 .vtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.vt{border:0;background:#fff;border-radius:12px;padding:10px 14px;font:700 14px Tahoma,sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(15,42,77,.08);color:#0f2a4d}.vt.on{background:#0f2a4d;color:#fff}
 .bars{display:flex;align-items:flex-end;gap:6px;height:160px;margin-top:10px;overflow-x:auto}.bc{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}.bc small{font-size:10px;color:#64748b}.bb{width:70%;background:linear-gradient(#f28c28,#e0761a);border-radius:6px 6px 2px 2px}
@@ -142,7 +142,7 @@ body.dark .toast{background:#5a2a82}body.dark .b-x{background:#3d1a1f;color:#ff9
 body.dark .cp-hero{background:linear-gradient(120deg,#2a1450,#3b1f6e 60%,#14305e)}
 body.rm .cp-hero{background:linear-gradient(120deg,#2a1450,#4a2378 60%,#5a2a82)}
 </style></head><body>
-<div class="top"><div class="ic">M</div><div><b>لوحة الإدارة</b><small dir="ltr">M Power Software</small></div><div class="grow"></div><div class="rm-hi">🌙 <span>رمضان كريم</span></div><div class="ny-hi">🎆 <span>سنة سعيدة 2027</span></div><span id="who" style="font-size:12px;color:#c8d6ea"></span><button class="tg" id="tgNy" title="زينة راس السنة 2027" onclick="nyToggle()">🎆</button><button class="tg" id="tgRm" title="زينة رمضان" onclick="thSet('rm')">🏮</button><button class="tg" id="tgDk" title="الوضع الليلي" onclick="thSet('dark')">🌙</button></div>
+<div class="top"><div class="ic">M</div><div><b>لوحة الإدارة</b><small dir="ltr">M Power Software</small></div><div class="grow"></div><div class="rm-hi">🌙 <span>رمضان كريم</span></div><div class="ny-hi">🎆 <span>سنة سعيدة 2027</span></div><span id="who" style="font-size:12px;color:#c8d6ea"></span><button class="tg" id="tgDk" title="الوضع الليلي" onclick="thSet('dark')">🌙</button></div>
 <div class="rm-hang"><svg width="0" height="0" style="position:absolute"><defs><radialGradient id="lg1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffb93a"/><stop offset="1" stop-color="#e0661a"/></radialGradient><radialGradient id="lg2"><stop offset="0" stop-color="#ffe1f0"/><stop offset=".55" stop-color="#ff6fa8"/><stop offset="1" stop-color="#b4235f"/></radialGradient><radialGradient id="lg3"><stop offset="0" stop-color="#d9fbff"/><stop offset=".55" stop-color="#3cc6d9"/><stop offset="1" stop-color="#1b6f9a"/></radialGradient></defs></svg>
 <svg class="gar" viewBox="0 0 1000 46" preserveAspectRatio="none"><path d="M0 6 Q250 26 500 8 T1000 6" fill="none" stroke="#c9a14a" stroke-width="1.5"/><path d="M10 7 l9 0 l-4.5 12z" fill="#e63946"/><path d="M32 8 l9 0 l-4.5 12z" fill="#f5b700"/><path d="M54 6 l9 0 l-4.5 12z" fill="#2a9d8f"/><path d="M76 7 l9 0 l-4.5 12z" fill="#7b2cbf"/><path d="M98 8 l9 0 l-4.5 12z" fill="#f28c28"/><path d="M120 6 l9 0 l-4.5 12z" fill="#e63946"/><path d="M142 7 l9 0 l-4.5 12z" fill="#f5b700"/><path d="M164 8 l9 0 l-4.5 12z" fill="#2a9d8f"/><path d="M186 6 l9 0 l-4.5 12z" fill="#7b2cbf"/><path d="M208 7 l9 0 l-4.5 12z" fill="#f28c28"/><path d="M230 8 l9 0 l-4.5 12z" fill="#e63946"/><path d="M252 6 l9 0 l-4.5 12z" fill="#f5b700"/><path d="M274 7 l9 0 l-4.5 12z" fill="#2a9d8f"/><path d="M296 8 l9 0 l-4.5 12z" fill="#7b2cbf"/><path d="M318 6 l9 0 l-4.5 12z" fill="#f28c28"/><path d="M340 7 l9 0 l-4.5 12z" fill="#e63946"/><path d="M362 8 l9 0 l-4.5 12z" fill="#f5b700"/><path d="M384 6 l9 0 l-4.5 12z" fill="#2a9d8f"/><path d="M406 7 l9 0 l-4.5 12z" fill="#7b2cbf"/><path d="M428 8 l9 0 l-4.5 12z" fill="#f28c28"/><path d="M450 6 l9 0 l-4.5 12z" fill="#e63946"/><path d="M472 7 l9 0 l-4.5 12z" fill="#f5b700"/><path d="M494 8 l9 0 l-4.5 12z" fill="#2a9d8f"/><path d="M516 6 l9 0 l-4.5 12z" fill="#7b2cbf"/><path d="M538 7 l9 0 l-4.5 12z" fill="#f28c28"/><path d="M560 8 l9 0 l-4.5 12z" fill="#e63946"/><path d="M582 6 l9 0 l-4.5 12z" fill="#f5b700"/><path d="M604 7 l9 0 l-4.5 12z" fill="#2a9d8f"/><path d="M626 8 l9 0 l-4.5 12z" fill="#7b2cbf"/><path d="M648 6 l9 0 l-4.5 12z" fill="#f28c28"/><path d="M670 7 l9 0 l-4.5 12z" fill="#e63946"/><path d="M692 8 l9 0 l-4.5 12z" fill="#f5b700"/><path d="M714 6 l9 0 l-4.5 12z" fill="#2a9d8f"/><path d="M736 7 l9 0 l-4.5 12z" fill="#7b2cbf"/><path d="M758 8 l9 0 l-4.5 12z" fill="#f28c28"/><path d="M780 6 l9 0 l-4.5 12z" fill="#e63946"/><path d="M802 7 l9 0 l-4.5 12z" fill="#f5b700"/><path d="M824 8 l9 0 l-4.5 12z" fill="#2a9d8f"/><path d="M846 6 l9 0 l-4.5 12z" fill="#7b2cbf"/><path d="M868 7 l9 0 l-4.5 12z" fill="#f28c28"/><path d="M890 8 l9 0 l-4.5 12z" fill="#e63946"/><path d="M912 6 l9 0 l-4.5 12z" fill="#f5b700"/><path d="M934 7 l9 0 l-4.5 12z" fill="#2a9d8f"/><path d="M956 8 l9 0 l-4.5 12z" fill="#7b2cbf"/><path d="M978 6 l9 0 l-4.5 12z" fill="#f28c28"/></svg>
 <svg class="lan a" style="left:3%;width:46px;height:110px" viewBox="0 0 46 110"><line x1="23" y1="0" x2="23" y2="26" stroke="#c9a14a" stroke-width="1.5"/><circle cx="23" cy="27" r="3" fill="none" stroke="#c9a14a" stroke-width="1.6"/>
@@ -176,8 +176,7 @@ body.rm .cp-hero{background:linear-gradient(120deg,#2a1450,#4a2378 60%,#5a2a82)}
 const C={url:'https://sceoyqqrxqpnbmsxqqon.supabase.co',key:'sb_publishable_MlWoRjVRBQn7FpPs4V76MA_bCvTeOPS',wa:'201041904120'};
 let SS=null,L=[],F={q:'',t:'all'};setTimeout(()=>thApply(),0);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),N=v=>Number(v)||0,f=n=>N(n).toLocaleString('en-US');
-const NY_FROM='2026-12-28',NY_TO='2027-01-07'; // زينة راس السنة بتظهر لوحدها في الفترة دي بس وبعدها بترجع عادي
-function nyActive(){const t=ls('mpa_th')||{};if(t.ny===true)return true;if(t.ny===false)return false;const d=new Date(),z=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return z>=NY_FROM&&z<=NY_TO;}
+let ADMIN_DESIGN='none'; // بييجي من السيرفر (قسم الديزاين)
 function nyBuild(){const fx=$('#nyFx');if(fx&&!fx.childElementCount){let h='';const fl=['❄','❅','✦','•'];
   for(let i=0;i<46;i++){const s=(9+Math.random()*16).toFixed(0);h+=`<i class="sf" style="left:${(Math.random()*100).toFixed(1)}%;font-size:${s}px;opacity:${(.4+Math.random()*.5).toFixed(2)};animation-duration:${(7+Math.random()*8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s">${fl[i%4]}</i>`;}
   fx.innerHTML=h;}
@@ -194,10 +193,14 @@ function nyBurst(){if(!document.body.classList.contains('ny'))return;const b=doc
     h+=`<i class="pc" style="left:${ox}px;top:${oy}px;background:${cols[i%6]};--x:${x.toFixed(0)}px;--y:${y.toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg;animation-delay:${(dly+Math.random()*0.3).toFixed(2)}s"></i>`;}});
   b.innerHTML=h;document.body.appendChild(b);setTimeout(()=>b.remove(),4400);}
 window.nyBurst=nyBurst;
-function nyToggle(){const t=ls('mpa_th')||{rm:true,dark:false};const now=nyActive();t.ny=!now;ls('mpa_th',t);thApply();toast(t.ny?'🎆 زينة راس السنة اشتغلت':'زينة راس السنة اتشالت');}
-function thApply(){const t=ls('mpa_th')||{rm:true,dark:false};const ny=nyActive();document.body.classList.toggle('ny',ny);if(ny)nyBuild();document.body.classList.toggle('rm',!!t.rm&&!ny);document.body.classList.toggle('dark',!!t.dark);const ty=$('#tgNy');if(ty)ty.style.opacity=ny?1:.5;const d=$('#tgDk');if(d)d.textContent=t.dark?'☀️':'🌙';const r=$('#tgRm');if(r)r.style.opacity=t.rm?1:.5;
- const sky=$('#rmSky');if(sky&&!sky.childElementCount){let h='';for(let i=0;i<55;i++)h+=`<i class="st" style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;animation-delay:${(Math.random()*3).toFixed(2)}s;${Math.random()<.25?'width:4px;height:4px;':''}"></i>`;sky.innerHTML=h;}}
-function thSet(k){const t=ls('mpa_th')||{rm:true,dark:false};t[k]=!t[k];ls('mpa_th',t);thApply();toast(k==='dark'?(t.dark?'🌙 الوضع الليلي':'☀️ الوضع العادي'):(t.rm?'🏮 زينة رمضان اشتغلت':'زينة رمضان اتشالت'));}
+function thApply(){const t=ls('mpa_th')||{dark:false};const ny=ADMIN_DESIGN==='ny2027',rm=ADMIN_DESIGN==='ramadan';
+  document.body.classList.toggle('ny',ny);if(ny)nyBuild();
+  document.body.classList.toggle('rm',rm);
+  document.body.classList.toggle('dark',!!t.dark);
+  const d=$('#tgDk');if(d)d.textContent=t.dark?'☀️':'🌙';
+  const sky=$('#rmSky');if(sky&&!sky.childElementCount){let h='';for(let i=0;i<55;i++)h+=`<i class="st" style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;animation-delay:${(Math.random()*3).toFixed(2)}s;${Math.random()<.25?'width:4px;height:4px;':''}"></i>`;sky.innerHTML=h;}}
+async function themeLoad(){try{const r=await rpc('mp_theme_get',{p_app:'admin'});ADMIN_DESIGN=(r&&r.design)||'none';}catch(e){ADMIN_DESIGN='none';}thApply();}
+function thSet(k){const t=ls('mpa_th')||{dark:false};t[k]=!t[k];ls('mpa_th',t);thApply();}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3000);}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch{}}
 async function req(path,{method='GET',body,auth=true}={}){const h={apikey:C.key};if(body!==undefined){h['Content-Type']='application/json';body=JSON.stringify(body);}
@@ -216,7 +219,7 @@ function loginView(msg=''){$('#who').textContent='';$('#app').innerHTML=`<form c
  $('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';try{const j=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('#le').value.trim().toLowerCase(),password:$('#lp').value},auth:false});setS(j);await load();}
   catch(x){$('#lerr').textContent=/Invalid login/i.test(x.message)?'الإيميل أو كلمة السر غلط':/not_admin/.test(x.message)?'الإيميل ده مش إيميل الإدارة':x.message;}};}
 async function load(quiet){try{try{L=await rpc('mp_admin_list2');}catch(e2){if(/mp_admin_list2|function|schema cache/i.test(e2.message)){L=await rpc('mp_admin_list');toast('⚠️ شغّل كود التحديث v2 على السيرفر عشان المميزات الجديدة');}else throw e2;}}catch(e){if(/not_admin/.test(e.message)){ls('mpa_s',null);SS=null;return loginView('الإيميل ده مش إيميل الإدارة');}if(e.status===401){ls('mpa_s',null);SS=null;return loginView('ادخل تاني');}return toast('⚠️ '+e.message);}
-  $('#who').textContent=SS.email||'';ntfNew();stoLoad();if(VW==='cust'){const m=!quiet&&location.hash.match(/^#c\/(.+)$/);if(m&&A(m[1]))cust(m[1]);else draw();}else if(VW==='cp'&&!quiet){if(A(CP))cust(CP);else backList();}}
+  $('#who').textContent=SS.email||'';ntfNew();stoLoad();themeLoad();if(VW==='cust'){const m=!quiet&&location.hash.match(/^#c\/(.+)$/);if(m&&A(m[1]))cust(m[1]);else draw();}else if(VW==='cp'&&!quiet){if(A(CP))cust(CP);else backList();}}
 const CL=a=>a.cloud_until?Math.ceil((new Date(a.cloud_until)-Date.now())/864e5):null;
 const CFEE=a=>500;
 const CDATE=a=>a.cloud_until?new Date(a.cloud_until).toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}):'—';
@@ -225,7 +228,11 @@ function st(a){if(a.plan==='gold')return'gold';if(a.plan==='off')return'off';ret
 function left(a){const d=Math.ceil((new Date(a.trial_ends)-Date.now())/864e5);return d<=0?'0':d===1?'يوم':d===2?'يومين':d+' أيام';}
 const GT=a=>a.plan==='gold'&&!a.activated_at&&a.gold_trial_until;const GTL=a=>Math.max(0,Math.ceil((new Date(a.gold_trial_until)-Date.now())/864e5));
 let STM={};async function stoLoad(){try{const r=await rpc('mp_admin_stores');const m={};(r||[]).forEach(x=>m[x.user_id]=x.st||{});STM=m;if(VW==='cust')draw();}catch(e){}}
-function stPill(a){const t=STM[a.user_id];if(!t)return'';if(t.paid)return ' <span class="pill" style="background:#e0f2fe;color:#075985">🛒 متجر أونلاين</span>';if(t.active)return ' <span class="pill" style="background:#fff3d6;color:#9a6700">🛒 متجر تجريبي · باقي '+Math.max(0,Math.ceil((new Date(t.trial_until)-Date.now())/864e5))+' يوم</span>';return t.started?' <span class="pill p-r">🛒 تجربة المتجر خلصت</span>':'';}
+function stPill(a){const t=STM[a.user_id];if(!t)return'';let inner='';
+  if(t.paid)inner='<span class="pill" style="background:#e0f2fe;color:#075985">🛒 متجر أونلاين</span>';
+  else if(t.active)inner='<span class="pill" style="background:#fff3d6;color:#9a6700">🛒 متجر تجريبي · باقي '+Math.max(0,Math.ceil((new Date(t.trial_until)-Date.now())/864e5))+' يوم</span>';
+  else if(t.started)inner='<span class="pill p-r">🛒 تجربة المتجر خلصت</span>';
+  return inner?'<span class="stline">'+inner+'</span>':'';}
 function pill(a){return pill0(a)+stPill(a);}
 function pill0(a){const s=st(a);if(GT(a))return '<span class="pill p-t" style="background:#fff3d6;color:#9a6700">⭐ جولد تجريبي · باقي '+GTL(a)+' يوم</span>';return s==='gold'?'<span class="pill p-g">⭐ جولد · '+pkg(a)+'</span>'+(renewSoon(a)?(CL(a)>0?' <span class="pill p-t">⏳ تجديد بعد '+CL(a)+' يوم</span>':' <span class="pill p-r">⛔ الاشتراك خلص</span>'):''):s==='off'?'<span class="pill p-o">⏸️ موقوف</span>':s==='trial'?`<span class="pill p-t">🎁 باقي ${left(a)}</span>`:'<span class="pill p-r">⛔ خلصت</span>';}
 function ago(t){if(!t)return'—';const m=(Date.now()-new Date(t))/6e4;if(m<60)return'من '+Math.max(1,Math.round(m))+' دقيقة';const h=m/60;if(h<24)return'من '+Math.round(h)+' ساعة';const d=Math.round(h/24);return d===1?'امبارح':'من '+d+' يوم';}
@@ -490,8 +497,29 @@ const KIND={gold:'⭐ جولد',cloud:'☁️ صيانة / سحابة',device:'�
 const FD=t=>t?new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}):'—';
 const FDT=t=>t?new Date(t).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'—';
 function waLink(a,msg){const p=String(a.wa||a.phone||'').replace(/\D/g,'').replace(/^0/,'20');return p?'https://wa.me/'+p+(msg?'?text='+encodeURIComponent(msg):''):'';}
-function tabs(){return`<div class="vtabs">${[['cust','👥 العملاء'+(NEWS.length?' <span class="nb">'+NEWS.length+'</span>':'')],['dash','📊 لوحة الأرقام'],['pays','💰 المدفوعات'],['ren','🔔 التجديدات'],['sto','🛒 المتاجر'],['ntc','📣 الإشعارات'],['log','🕵️ السجل'],['ft','⭐ المميزات']].map(([k,t])=>`<button class="vt ${VW===k?'on':''}" onclick="VW='${k}';view()">${t}</button>`).join('')}</div>`;}
-function view(){if(VW==='cust')return draw();const h=tabs()+'<div id="vb"><div class="card muted" style="text-align:center;padding:30px">⏳ بحمّل...</div></div>';$('#app').innerHTML=h;({dash:vDash,pays:vPays,ren:vRen,ntc:vNtc,log:vLog,sto:vSto,ft:vFt}[VW])();}
+function tabs(){return`<div class="vtabs">${[['cust','👥 العملاء'+(NEWS.length?' <span class="nb">'+NEWS.length+'</span>':'')],['dash','📊 لوحة الأرقام'],['pays','💰 المدفوعات'],['ren','🔔 التجديدات'],['sto','🛒 المتاجر'],['ntc','📣 الإشعارات'],['log','🕵️ السجل'],['theme','🎨 الديزاين'],['ft','⭐ المميزات']].map(([k,t])=>`<button class="vt ${VW===k?'on':''}" onclick="VW='${k}';view()">${t}</button>`).join('')}</div>`;}
+function view(){if(VW==='cust')return draw();const h=tabs()+'<div id="vb"><div class="card muted" style="text-align:center;padding:30px">⏳ بحمّل...</div></div>';$('#app').innerHTML=h;({dash:vDash,pays:vPays,ren:vRen,ntc:vNtc,log:vLog,sto:vSto,theme:vTheme,ft:vFt}[VW])();}
+// ---- 🎨 الديزاين ----
+const TH_APPS=[['pos','🖥️ M Power (كمبيوتر + موبايل)'],['admin','🛠️ صفحة الإدارة'],['store','🛒 المتجر الأونلاين']];
+const TH_DES=[['none','بدون (عادي)'],['ny2027','🎆 راس السنة 2027'],['ramadan','🏮 رمضان']];
+let TH_MAP={};
+async function vTheme(){const b=$('#vb');let cfg=[];try{cfg=await rpc('mp_theme_all');}catch(e){b.innerHTML=`<div class="card">⚠️ شغّل كود السيرفر v14 الأول (${esc(e.message||'')})</div>`;return;}
+  TH_MAP={};(cfg||[]).forEach(c=>TH_MAP[c.app]=c);
+  const desName=d=>{const x=TH_DES.find(y=>y[0]===(d||'none'));return x?x[1]:'بدون';};
+  b.innerHTML=`<div class="card"><h3 style="margin:0 0 6px">🎨 الديزاين</h3>
+   <p class="muted" style="margin:0 0 10px;line-height:1.8">اختار البرنامج والديزاين والفترة، ودوس حفظ. الديزاين هيشتغل عند كل العملاء لوحده في الفترة دي، والعميل مش هيعمل أي حاجة — وبعد ما الفترة تخلص بيرجع عادي لوحده.</p>
+   <label>البرنامج</label><select class="inp" id="thApp">${TH_APPS.map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select>
+   <label>الديزاين</label><select class="inp" id="thDes">${TH_DES.map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select>
+   <div style="display:flex;gap:10px;margin-top:2px"><div style="flex:1"><label>من يوم</label><input type="date" class="inp" id="thFrom"></div><div style="flex:1"><label>لحد يوم</label><input type="date" class="inp" id="thTo"></div></div>
+   <div style="font-size:13px;color:var(--mut);margin-top:6px">سيب التواريخ فاضية عشان يشتغل على طول من غير وقت محدد.</div>
+   <div class="acts" style="margin-top:12px"><button class="btn b-g" id="thSaveB" onclick="thSave()">💾 حفظ</button></div></div>
+   <div class="card"><b>الوضع الحالي</b>${TH_APPS.map(([k,t])=>{const c=TH_MAP[k]||{};const per=c.from_date?` · من ${c.from_date} لـ ${c.to_date||'…'}`:(c.design&&c.design!=='none'?' · على طول':'');return `<div class="kv"><span>${t}</span><b>${desName(c.design)}${per}</b></div>`;}).join('')}</div>`;
+  const fill=()=>{const c=TH_MAP[val('thApp')]||{};$('#thDes').value=c.design||'none';$('#thFrom').value=c.from_date||'';$('#thTo').value=c.to_date||'';};
+  $('#thApp').onchange=fill;fill();}
+async function thSave(){const bt=$('#thSaveB');if(bt)bt.disabled=true;try{const f=val('thFrom')||null,t=val('thTo')||null;if(f&&t&&t<f){if(bt)bt.disabled=false;return toast('«لحد يوم» لازم يكون بعد «من يوم»');}
+  await rpc('mp_theme_set',{p_app:val('thApp'),p_design:val('thDes'),p_from:f,p_to:t});toast('✅ اتحفظ الديزاين');
+  if(val('thApp')==='admin')themeLoad();vTheme();}
+  catch(e){if(bt)bt.disabled=false;toast(/not_admin/.test(e.message||'')?'⚠️ الحساب ده مش أدمن':/function|schema|does not exist/i.test(e.message||'')?'⚠️ شغّل كود السيرفر v14 الأول':'⚠️ '+(e.message||''));}}
 // ---- ⭐ المميزات الحصرية ----
 function vFt(){const b=$('#vb');b.innerHTML=`<div class="card"><h3 style="margin:0 0 6px">⭐ المميزات الحصرية</h3><p class="muted" style="margin:0 0 10px;line-height:1.8">كل ميزة حصرية بتظهر بس للعملاء اللي انت مفعّلها ليهم. فعّلها لعميل واحد من صفحته («👤 العميل»)، أو لكل العملاء مرة واحدة من هنا.</p>
  ${FEATS.map(x=>{const on=L.filter(a=>(a.features||{})[x.k]);return `<div class="ftc"><div style="flex:1;min-width:0"><b>${esc(x.n)}</b><br><small class="muted">${esc(x.d)}</small><br><small>مفعّلة عند <b>${on.length}</b> عميل${on.length?': '+on.slice(0,6).map(a=>esc(a.shop||a.email)).join('، ')+(on.length>6?' …':''):''}</small></div><div class="acts"><button class="btn b-p" onclick="ftAll('${x.k}',true)">✅ للكل</button><button class="btn b-x" onclick="ftAll('${x.k}',false)">⛔ اقفلها للكل</button></div></div>`;}).join('')||'<p class="muted">لسه مفيش مميزات حصرية</p>'}</div>`;}
