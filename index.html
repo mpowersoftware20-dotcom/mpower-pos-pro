@@ -434,6 +434,7 @@ function renew(id){const a=A(id),fee=CFEE(a),dl=CL(a);
 function cust(id){const a=A(id);if(!a)return toast('الحساب ده مش في القايمة');const dl=Math.ceil((new Date(a.trial_ends)-Date.now())/864e5),L2=Array.isArray(a.devices)?a.devices:[];
  NEWS=NEWS.filter(x=>x!==id);ls('mpa_new',NEWS);
  const d=cpage(a,`
+ <div id="cpSpace" class="sec" style="background:#eef6ff;margin-bottom:10px"><div class="sec-h">📦 المساحة الإجمالية على السيرفر</div><p class="muted">⏳ بيحسب…</p></div>
  <div class="kv"><span>الإيميل (اسم الدخول)</span><b dir="ltr">${esc(a.email)}</b></div>
  <div class="kv"><span>الباسورد</span><span><small class="muted">متشفّر — محدش يقدر يشوفه</small> <button class="btn b-ghost" style="padding:5px 10px" id="cdPw">🔑 باسورد جديد</button></span></div>
  <div class="kv"><span>الموبايل</span><b>${esc(a.phone||'—')}</b></div>
@@ -465,6 +466,13 @@ function cust(id){const a=A(id);if(!a)return toast('الحساب ده مش في 
  on('#edS',async()=>{const w=d.querySelector('#edW').value.trim();try{await rpc('mp_admin_eds3',{p_user:id,p_mobile:Math.max(0,N(d.querySelector('#edM').value)),p_pc:Math.max(0,N(d.querySelector('#edP').value)),p_web:w===''?null:Math.max(0,N(w))});d.remove();toast('✅ اتحفظ عدد الأجهزة');await load();cust(id);}catch(e){toast(V10E(e));}});
  on('#ftS',async()=>{const o=Object.assign({},a.features||{});d.querySelectorAll('[data-ft]').forEach(c=>{if(c.checked)o[c.dataset.ft]=true;else delete o[c.dataset.ft];});try{await rpc('mp_admin_feats',{p_user:id,p_feats:o});toast('✅ اتحفظت المميزات — هتظهر عنده أول ما يفتح البرنامج');await load();d.remove();cust(id);}catch(e){toast(V10E(e));}});
  on('#cdV',()=>viewApp(id));on('#cdDB',()=>dailyBk(id));
+ (async()=>{const el=d.querySelector('#cpSpace');if(!el)return;const MB=b=>b>=1048576?(b/1048576).toFixed(1)+' ميجا':Math.max(1,Math.round(b/1024))+' كيلو';
+  try{await ensure();const H={apikey:C.key,Authorization:'Bearer '+SS.at,'Content-Type':'application/json'};
+   let liveB=0;try{const u=await rpc('mp_admin_usage',{p_user:id});liveB=N(u.kb)*1024;}catch(e){}
+   const sum=async p=>{try{const r=await fetch(C.url+'/storage/v1/object/list/backups',{method:'POST',headers:H,body:JSON.stringify({prefix:p,limit:1000})});if(!r.ok)return 0;return((await r.json())||[]).reduce((s,o)=>s+N(o&&o.metadata&&o.metadata.size),0);}catch(e){return 0;}};
+   const bk=(await sum(id+'/daily/'))+(await sum(id+'/push/'))+(await sum(id+'/'));const tot=liveB+bk;
+   el.innerHTML=`<div class="sec-h">📦 المساحة الإجمالية على السيرفر</div><div class="kv"><span>الإجمالي</span><b style="font-size:18px">${MB(tot)}</b></div><div class="kv"><span>داتا العميل الحالية</span><b>${MB(liveB)}</b></div><div class="kv"><span>كل النسخ الاحتياطية</span><b>${MB(bk)}</b></div>`;
+  }catch(e){el.innerHTML='<div class="sec-h">📦 المساحة الإجمالية</div><p class="muted">تعذّر الحساب: '+esc(e.message)+'</p>';}})();
  d.querySelectorAll('[data-dk]').forEach(b=>b.onclick=async()=>{if(!confirm('تطرد الجهاز ده؟ مكانه هيفضى، ولو فتح تاني هيتسجل من جديد لو فيه مكان'))return;try{await rpc('mp_admin_dev_del',{p_user:id,p_device:b.dataset.dk});toast('✅ الجهاز اتطرد');await load();d.remove();cust(id);}catch(e){toast(V10E(e));}});
  on('#cdLoad',async()=>{const box=d.querySelector('#cdData');box.innerHTML='<p class="muted" style="text-align:center">⏳ بحمّل الداتا...</p>';
   try{const {o,buf}=await bkLoad(id);const n=k=>f((o[k]||[]).length),sales=(o.invoices||[]).filter(i=>i.kind==='sale').reduce((x,i)=>x+N(i.net),0);
